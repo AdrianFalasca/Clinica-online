@@ -6,19 +6,17 @@
 
   
 
-  <!--  mostrar mensaje exito -->
   <p class="mensaje fw-bold text-azul text-center" *ngIf="registroExitoso && mensaje && !cargando">
     {{ mensaje }}
   </p>
 
-  <!-- Spinner -->
   <div *ngIf="cargando" class="text-center my-3">
     <div class="spinner-border text-primary" role="status">
       <span class="visually-hidden">Registrando...</span>
     </div>
   </div>
 
-  <!-- seleccionar tipo /// animacion -->
+  <!-- seleccionar tipo  -->
   <div *ngIf="!tipoSeleccionado && !cargando && !registroExitoso"
      class="d-flex justify-content-center align-items-center gap-5 mt-4 flex-wrap">
 
@@ -195,14 +193,20 @@
       <input type="file" class="form-control register-input" (change)="seleccionarArchivo($event, 2)" accept=".jpg,.jpeg,.png" />
     </div>
 
-    <!-- CAPTCHA -->
+    <!-- CAPTCHA 
     <div class="captcha-centrado" *ngIf="tipoSeleccionado">
       <re-captcha
         [siteKey]="siteKey"
         theme="dark"
         (resolved)="onCaptchaResolved($event)">
       </re-captcha>
+    </div>-->
+
+        <!-- CAPTCHA PROPIO -->
+    <div class="captcha-centrado" *ngIf="tipoSeleccionado && captchaHabilitado">
+      <div appCaptchaPropio (validoChange)="onCaptchaChange($event)"></div>
     </div>
+
 
     <!-- boton -->
     <button type="submit" class="register-button" [disabled]="form.invalid">

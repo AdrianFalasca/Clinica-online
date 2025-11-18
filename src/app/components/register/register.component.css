@@ -122,3 +122,21 @@ input[type="file"].register-input:hover{
 
 .file-upload-wrapper{ align-items:center; gap:10px; }
 .captcha-centrado{ display:flex; justify-content:center; margin-top:10px; }
+
+
+.captcha-propio-container {
+  display: inline-block;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.captcha-canvas {
+  border-radius: 0.5rem;
+  display: block;
+  margin: 0 auto;
+}
+
+.captcha-input {
+  max-width: 220px;
+}

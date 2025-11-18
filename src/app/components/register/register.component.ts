@@ -9,7 +9,9 @@ import { nombreApellidoValidator } from '../../validators/nombre-apellido.valida
 import { dniValidator } from '../../validators/dni.validator';
 import { obraSocialValidator } from '../../validators/obra-social.validator';
 
-import { RecaptchaModule } from 'ng-recaptcha-2';
+//import { RecaptchaModule } from 'ng-recaptcha-2';
+import { CaptchaPropioDirective } from '../../directivas/captcha-propio.directive'; 
+import { CaptchaConfigService } from '../../services/captcha-config.service'; 
 
 
 @Component({
@@ -17,7 +19,7 @@ import { RecaptchaModule } from 'ng-recaptcha-2';
   standalone: true,
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css'],
-  imports: [ReactiveFormsModule, CommonModule, HeaderComponent, RecaptchaModule, FormsModule],
+  imports: [ReactiveFormsModule, CommonModule, HeaderComponent, FormsModule, CaptchaPropioDirective ],
   
 })
 export class RegisterComponent implements OnInit {
@@ -34,8 +36,17 @@ export class RegisterComponent implements OnInit {
   registroExitoso: boolean = false;
 
   /////
+  /*captchaToken: string = '';
+  siteKey: string = '6LdY5VwrAAAAAFk__WuJUdZZuM5PhwOveV-B47B7';*/
+
+  
+
+  
   captchaToken: string = '';
   siteKey: string = '6LdY5VwrAAAAAFk__WuJUdZZuM5PhwOveV-B47B7';
+
+  captchaValido: boolean = false;
+  captchaHabilitado: boolean = true;
 
   tipoSeleccionado: 'paciente' | 'especialista' | 'admin' | null = null;
 
@@ -53,7 +64,8 @@ export class RegisterComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private captchaConfig: CaptchaConfigService 
   ) {}
 
   ngOnInit(): void {
@@ -100,6 +112,7 @@ export class RegisterComponent implements OnInit {
       }
 
     });
+     this.captchaHabilitado = this.captchaConfig.habilitado;
   }
 
 
@@ -108,10 +121,15 @@ export class RegisterComponent implements OnInit {
     this.form.get('tipo')?.setValue(tipo);
   }
 
-  ///
+  /*
   onCaptchaResolved(token: string | null) {
     this.captchaToken = token ?? '';
+  }*/
+
+  onCaptchaChange(valido: boolean) {
+    this.captchaValido = valido;
   }
+
 
   seleccionarArchivo(event: any, cual: number) {
     const archivo = event.target.files[0];
@@ -152,11 +170,21 @@ export class RegisterComponent implements OnInit {
   }
 
     // validar CAPTCHA
+    /*
     if (!this.captchaToken) {
       this.mensaje = 'Por favor completá el captcha antes de registrarte.';
       this.cargando = false;
       return;
+    }*/
+
+    // validar CAPTCHA propio
+    if (this.captchaHabilitado && !this.captchaValido ) {
+      this.mensaje = 'Por favor resolvé correctamente el captcha antes de registrarte.';
+      this.cargando = false;
+      return;
     }
+
+    
 
     const datos = {
       tipo,

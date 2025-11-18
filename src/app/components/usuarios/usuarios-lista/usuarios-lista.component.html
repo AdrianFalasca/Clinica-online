@@ -7,6 +7,16 @@
     <div class="card p-4 shadow-lg">
       <h2 class="mb-4 titulo-azul">Gestión de Usuarios</h2>
 
+      <div class="mb-3 d-flex justify-content-center align-items-center gap-2">
+        <span>Captcha en registro:</span>
+        <button
+          class="btn btn-sm"
+          [ngClass]="captchaHabilitado ? 'btn-success' : 'btn-secondary'"
+          (click)="toggleCaptcha()">
+          {{ captchaHabilitado ? 'Habilitado' : 'Deshabilitado' }}
+        </button>
+      </div>
+
       <div class="btn-group mb-4 usuarios-toggle" role="group" aria-label="Filtro de usuarios">
         <button class="btn btn-azul-segment" [class.active]="tipoFiltro === 'todos'" (click)="tipoFiltro = 'todos'">
           Todos

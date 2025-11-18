@@ -5,6 +5,7 @@ import { ExcelService } from '../../../services/excel.service';
 import { AuthService } from '../../../services/auth.service';
 import Swal from 'sweetalert2';
 import { PerfilUsuarioBordeDirective } from '../../../directivas/borde-color-perfil-usuario.directive';
+import { CaptchaConfigService } from '../../../services/captcha-config.service'; 
 
 
 @Component({
@@ -30,12 +31,14 @@ export class UsuariosListaComponent {
     imagenes: { [mail: string]: string } = {};
 
     cargandoDescarga: boolean = false;
+    
+    captchaHabilitado: boolean = true;
 
-  
-  constructor(private usuariosService: UsuariosService, private excelService: ExcelService, private authService: AuthService) {}
+  constructor(private usuariosService: UsuariosService, private excelService: ExcelService, private authService: AuthService,private captchaConfig: CaptchaConfigService) {}
 
   async ngOnInit() {
 
+    this.captchaHabilitado = this.captchaConfig.habilitado;
     this.cargando = true;
 
     const usuariosData = await this.usuariosService.obtenerUsuarios();
@@ -64,6 +67,11 @@ export class UsuariosListaComponent {
     }
 
     this.cargando = false;
+  }
+
+   toggleCaptcha() {
+    this.captchaHabilitado = !this.captchaHabilitado;
+    this.captchaConfig.setHabilitado(this.captchaHabilitado);
   }
 
 
