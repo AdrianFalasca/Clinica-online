@@ -47,14 +47,7 @@ Restricción: solo especialistas habilitados y usuarios con mail confirmado
 
 ---
 
-## 👥 Usuarios 
 
-Sección exclusiva del administrador para ver listado completo de usuarios, habilitar / deshabilitar especialistas, crear pacientes, especialistas y administradores. Consultar datos detallados
-
-
-![Usuarios](/public/capturasApp/USUARIOS.png)
-
----
 
 ## 📆 Solicitar Turno
 
