@@ -1,0 +1,124 @@
+
+.register-container{
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 30px;
+  background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.50));
+  color:#fff;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 8px 28px rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.register-container h2{
+  text-align: center;
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.9rem;
+  color: #BBDEFB;
+  margin-bottom: 16px;
+  letter-spacing: .2px;
+}
+
+.register-input{
+  width: 100%;
+  padding: 10px 12px;
+  background-color: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px;
+  color:#fff;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+.register-input::placeholder{ color: rgba(255,255,255,.85); }
+.register-input:focus{
+  background-color: rgba(255,255,255,.26);
+  border-color: var(--blue-900);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.95), 0 0 0 6px var(--focus-ring);
+}
+
+
+.register-button{
+  position: relative;
+  background: linear-gradient(180deg, rgba(13,71,161,.88), rgba(13,71,161,.72));
+  color:#fff;
+  border:1px solid rgba(255,255,255,.35);
+  padding:12px 20px;
+  font-weight:700;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing:.2px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(13,71,161,.28);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease, color .18s ease;
+  cursor: pointer;
+}
+.register-button:hover{
+  background: linear-gradient(180deg, rgba(11,60,140,.92), rgba(11,60,140,.78));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(13,71,161,.32);
+}
+.register-button:active{
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(13,71,161,.22);
+}
+.register-button:disabled{
+  background: linear-gradient(180deg, rgba(13,71,161,.45), rgba(13,71,161,.35));
+  color:#eaf2ff;
+  border-color: rgba(255,255,255,.25);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.mensaje{ margin-top: 12px; color:#FF6B6B; font-weight:700; text-align:center; }
+
+.tipo-usuario-wrapper{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+.btn-tipo-usuario{
+  width:150px; height:200px; border-radius:10px;
+  border:3px solid var(--blue-900);
+  overflow:hidden; padding:0; background:transparent;
+  transition: transform .22s, box-shadow .22s, border-color .22s;
+  cursor:pointer;
+}
+.btn-tipo-usuario:hover{
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(13,71,161,.55);
+  border-color: var(--blue-800);
+}
+.btn-tipo-usuario img{ width:100%; height:100%; object-fit:cover; display:block; }
+.tipo-usuario-label{ font-weight:700; color:#fff; font-size:1.1rem; }
+
+.fondo-normal{
+  background: linear-gradient(180deg, rgba(0,0,0,.56), rgba(0,0,0,.50));
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.10);
+}
+.fondo-transparente{ background: transparent; backdrop-filter: none; }
+
+.especialidad-checkbox{
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:6px; padding-left:10px;
+}
+
+input[type="file"].register-input{
+  background-color: rgba(13,71,161,.18);
+  color:#fff;
+  border:1px solid var(--blue-900);
+  border-radius:10px;
+  padding:10px;
+  cursor:pointer;
+  transition: background-color .2s, transform .2s, border-color .2s, box-shadow .2s;
+}
+input[type="file"].register-input:hover{
+  background-color: rgba(13,71,161,.26);
+  transform: scale(1.02);
+  border-color: var(--blue-800);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.95), 0 0 0 6px var(--focus-ring);
+}
+
+.file-upload-wrapper{ align-items:center; gap:10px; }
+.captcha-centrado{ display:flex; justify-content:center; margin-top:10px; }

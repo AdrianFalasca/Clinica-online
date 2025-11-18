@@ -1,0 +1,252 @@
+<app-header></app-header>
+
+<div class="container my-5 text-center" style="max-width: 850px;">
+  <div class="card p-4">
+
+    <h2 class="mb-4" style="color:#BBDEFB;">Estadísticas</h2>
+
+    <!-- ========== BLOQUE 1: SOLO GRILLA DE INGRESOS  ========== -->
+
+      <button class="btn btn-azul-outline mb-3 btn-graficos" 
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#bloqueIngresos"
+            aria-expanded="false"
+            aria-controls="bloqueIngresos">
+      📊 Ingresos al sistema por día
+    </button>
+
+    <div id="bloqueIngresos" class="collapse tabla-container mt-3 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="titulo-seccion">Detalle de ingresos al sistema</h3>
+        <div class="cantidad-turnos mt-2 ms-3 mb-2">Total de ingresos: {{ totalIngresos }}</div>
+        <button class="btn btn-azul-outline" style="color:#BBDEFB; border-color: #020d1d;" (click)="exportarDetalleIngresos()">📉 Descargar Excel</button>
+      </div>
+
+      <table class="table table-dark table-striped">
+        <thead>
+          <tr>
+            <th>Correo electrónico</th>
+            <th>Fecha y Hora</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of logs">
+            <td>{{ log.email }}</td>
+            <td>{{ log.fecha_hora | formatearFecha }}, {{ log.fecha_hora | formatearHora }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+<!-- ========== BLOQUE 2: Turnos por especialidad========== -->
+<button class="btn btn-azul-outline my-4  btn-graficos"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#bloqueTurnosEspecialidad"
+        aria-expanded="false"
+        aria-controls="bloqueTurnosEspecialidad">
+  🩺 Turnos por Especialidad
+</button>
+
+<div id="bloqueTurnosEspecialidad" class="collapse">
+  <div class="grafico-container mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="titulo-seccion">Gráficos de turnos por Especialidad</h3>
+    
+      <div class="d-flex flex-column align-items-end mb-2">
+        <button class="btn btn-azul-outline" style="color:#BBDEFB; border-color: #020d1d;"(click)="descargarGraficoTurnosEspecialidad()">
+          📊 Descargar Gráfico
+        </button>
+      </div>
+    </div>
+
+   
+     
+  
+
+    <div class="d-flex justify-content-end mb-2">
+      <button class="btn btn-azul-glass me-2"
+              (click)="cambiarTipoGraficoEspecialidad('bar')"
+              [ngClass]="{'btn-seleccionado': chartTypeTurnosEspecialidad === 'bar'}">
+        📊 Barra
+      </button>
+      <button class="btn btn-azul-glass"
+              (click)="cambiarTipoGraficoEspecialidad('pie')"
+              [ngClass]="{'btn-seleccionado': chartTypeTurnosEspecialidad === 'pie'}">
+        🥧 Torta
+      </button>
+    </div>
+
+    <div *ngIf="chartTypeTurnosEspecialidad === 'pie'; else barrasEsp"
+         class="w-100" style="max-width: 50%; margin: auto;">
+      <canvas #graficoTurnosEspecialidad
+              baseChart
+              [data]="chartTurnosEspecialidad"
+              [type]="chartTypeTurnosEspecialidad"
+              [options]="chartOptions"
+              [height]="300">
+      </canvas>
+    </div>
+    <ng-template #barrasEsp>
+      <canvas #graficoTurnosEspecialidad
+              baseChart
+              [data]="chartTurnosEspecialidad"
+              [type]="chartTypeTurnosEspecialidad"
+              [options]="chartOptions">
+      </canvas>
+    </ng-template>
+  </div>
+</div>
+
+
+
+    <!-- ========== BLOQUE 3: Turnos por día  ========== -->
+    <button class="btn btn-azul-outline my-4  btn-graficos"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#bloqueTurnosDia"
+            aria-expanded="false"
+            aria-controls="bloqueTurnosDia">
+      🗓️ Turnos por Día
+    </button>
+
+    <div id="bloqueTurnosDia" class="collapse">
+     
+     <div *ngIf="tieneDatosGraficoTurnosPorDia(); else sinTurnosGrafico"
+     class="grafico-container mb-4 mt-3"
+     id="grafico-turnos-por-dia">
+
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h3 class="titulo-seccion">Turnos por Día</h3>
+    <button class="btn btn-azul-outline" style="color:#BBDEFB; border-color: #020d1d;" (click)="descargarGraficoTurnosPorDia()">
+      {{ botonDescargarGraficoTexto }}
+    </button>
+  </div>
+
+  <div class="d-flex justify-content-end mb-2">
+    <button class="btn btn-azul-glass me-2"
+            (click)="cambiarTipoGraficoTurnosPorDia('bar')"
+            [ngClass]="{'btn-seleccionado': chartTypeTurnosPorDia === 'bar'}">📊 Barra</button>
+    <button class="btn btn-azul-glass me-2"
+            (click)="cambiarTipoGraficoTurnosPorDia('line')"
+            [ngClass]="{'btn-seleccionado': chartTypeTurnosPorDia === 'line'}">📈 Líneas</button>
+    <button class="btn btn-azul-glass"
+            (click)="cambiarTipoGraficoTurnosPorDia('pie')"
+            [ngClass]="{'btn-seleccionado': chartTypeTurnosPorDia === 'pie'}">🥧 Torta</button>
+  </div>
+
+  <canvas #graficoTurnosPorDia
+          baseChart
+          [data]="chartTurnosPorDia"
+          [type]="chartTypeTurnosPorDia"
+          [options]="chartOptions"
+          [ngStyle]="chartTypeTurnosPorDia === 'pie'
+            ? {'max-width': '50%', 'margin': '0 auto', 'display': 'block'}
+            : {}">
+  </canvas>
+</div>
+
+
+      <ng-template #sinTurnosGrafico>
+        <div style="width: 100%; height: 12px; background-color: #0D47A1; border-bottom: 2px solid black; margin: 20px 0;"></div>
+      </ng-template>
+    </div>
+
+
+<!-- ========== BLOQUE 4: Turnos por especialista en rango ========== -->
+<button class="btn btn-azul-outline my-4  btn-graficos"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#bloquePorMedicoRango"
+        aria-expanded="false"
+        aria-controls="bloquePorMedicoRango">
+  🧑‍⚕️ Turnos por Especialista
+</button>
+
+<div id="bloquePorMedicoRango" class="collapse text-start">
+  <div class="filtro-medico-rango mb-4 mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="titulo-seccion">Turnos por Especialista entre fechas</h3>
+    </div>
+
+    <select id="medicoRango"
+            [(ngModel)]="especialistaSeleccionado"
+            class="form-select d-inline-block w-auto me-2">
+      <option value="">Seleccioná un especialista</option>
+      <option *ngFor="let esp of especialistasDisponibles" [value]="esp">{{ esp }}</option>
+    </select>
+
+    <label for="fechaDesdeMedico">Desde:</label>
+    <input type="date"
+           id="fechaDesdeMedico"
+           [(ngModel)]="fechaDesde"
+           class="form-control d-inline-block w-auto me-2">
+
+    <label for="fechaHastaMedico">Hasta:</label>
+    <input type="date"
+           id="fechaHastaMedico"
+           [(ngModel)]="fechaHasta"
+           class="form-control d-inline-block w-auto me-2">
+
+    <div class="form-check form-switch d-inline-block ms-3">
+      <input class="form-check-input"
+             type="checkbox"
+             id="soloFinalizados"
+             [(ngModel)]="soloFinalizados">
+      <label class="form-check-label" for="soloFinalizados">Turnos Finalizados</label>
+    </div>
+
+    <button class="btn btn-azul-outline me-2"
+            style="margin: 20px;"
+            (click)="filtrarTurnosPorMedicoEnRango()">
+      Ver 
+      <span *ngIf="busquedaRealizada && soloFinalizados"> FINALIZADOS</span>
+    </button>
+
+   
+  </div>
+
+  <div *ngIf="chartTurnosEspecialistaRango && chartTurnosEspecialistaRango.labels && chartTurnosEspecialistaRango.labels.length > 0"
+       class="grafico-container mb-4 mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3 class="titulo-seccion">Gráfico de Turnos del Especialista</h3>
+      <button class="btn btn-azul-outline"
+              (click)="descargarGraficoTurnosEspecialistaRango()">
+        📊 Descargar Gráfico
+        <span *ngIf="soloFinalizados"> (Finalizados)</span>
+      </button>
+    </div>
+
+    <div class="d-flex justify-content-end mb-2">
+      <button class="btn btn-azul-glass me-2"
+              (click)="cambiarTipoGraficoTurnosEspecialistaRango('bar')"
+              [ngClass]="{'btn-seleccionado': chartTypeTurnosEspecialistaRango === 'bar'}">
+        📊 Barra
+      </button>
+      <button class="btn btn-azul-glass me-2"
+              (click)="cambiarTipoGraficoTurnosEspecialistaRango('line')"
+              [ngClass]="{'btn-seleccionado': chartTypeTurnosEspecialistaRango === 'line'}">
+        📈 Líneas
+      </button>
+      <button class="btn btn-azul-glass"
+              (click)="cambiarTipoGraficoTurnosEspecialistaRango('pie')"
+              [ngClass]="{'btn-seleccionado': chartTypeTurnosEspecialistaRango === 'pie'}">
+        🥧 Torta
+      </button>
+    </div>
+
+    <canvas #graficoTurnosEspecialistaRango
+            baseChart
+            [data]="chartTurnosEspecialistaRango"
+            [type]="chartTypeTurnosEspecialistaRango"
+            [options]="chartOptions"
+            [ngStyle]="chartTypeTurnosEspecialistaRango === 'pie' 
+              ? {'max-width': '50%', 'margin': '0 auto', 'display': 'block'}
+              : {'width': '100%', 'max-width': '100%', 'margin': '0 auto', 'display': 'block'}">
+    </canvas>
+  </div>
+</div>
+
+</div>

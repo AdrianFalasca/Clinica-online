@@ -1,0 +1,13 @@
+.footer-wrap{
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  margin-bottom: 0;
+}
+
+.link-legal{
+  color: rgba(255,255,255,.7);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+.link-legal:hover{ color: #fff; }
+

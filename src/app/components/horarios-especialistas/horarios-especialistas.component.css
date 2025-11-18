@@ -1,0 +1,58 @@
+.table-azul th{
+  background-color: rgba(13,71,161,.18); 
+  color: #BBDEFB;
+  border-color: rgba(255,255,255,.15);
+}
+
+
+.form-control-azul{
+  border: none;
+  background-color: rgba(255,255,255,.20);
+  color: #fff;
+  border-radius: 8px;
+  transition: background-color .2s, box-shadow .2s;
+}
+.form-control-azul:focus{
+  background-color: rgba(255,255,255,.30);
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.95),
+    0 0 0 6px var(--focus-ring);
+}
+
+.form-select.form-select-azul{
+  border: 1px solid rgba(255,255,255,.45);
+  background-color: rgba(0,0,0,0.45);
+  color: #E3F2FD;         
+  border-radius: 8px;
+  transition: background-color .2s, box-shadow .2s, border-color .2s;
+}
+
+.form-select.form-select-azul:focus{
+  background-color: rgba(0,0,0,0.65);
+  outline: none;
+  border-color: #BBDEFB;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.85),
+    0 0 0 6px var(--focus-ring);
+}
+
+.form-select-azul option{
+  background-color: #0B1A33; 
+  color: #E3F2FD;            
+}
+
+
+.btn-azul-outline.activo{
+  background: rgba(227,242,253,.85) !important; 
+  border-color: var(--blue-800) !important;
+  color: var(--blue-800) !important;
+  box-shadow: 0 0 0 3px rgba(13,71,161,.10);
+}
+
+
+.custom-table{
+  border-radius: .5rem;
+  overflow: hidden;
+}
+

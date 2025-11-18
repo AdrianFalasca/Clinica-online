@@ -1,0 +1,62 @@
+<div class="container-fluid py-2 mb-4 position-relative rounded bg-light-blue">
+  <div class="header-bar">
+    <div class="header-left">
+      <button type="button" class="btn-azul-outline" (click)="irA('')">Inicio</button>
+    </div>
+
+    <div class="header-center">
+      <div class="d-inline-flex align-items-center gap-3">
+        <img src="header-img.png" alt="Izquierda" class="img-fluid" style="width: 50px;" />
+        <h1 class="titulo-header mb-0">Clínica Online</h1>
+        <img src="header-img.png" alt="Derecha" class="img-fluid" style="width: 50px;" />
+      </div>
+    </div>
+
+    <div class="header-right" *ngIf="userEmail; else loginTpl">
+      <div class="d-flex align-items-center gap-2">
+        <span style="color: white;">{{ userEmail }}</span>
+
+        <ng-container *ngIf="!cargando; else spinnerCerrarSesion">
+          <button class="btn-salir-outline"
+                  (click)="cerrarSesion()"
+                  aria-label="Cerrar sesión">
+            Cerrar sesión
+          </button>
+        </ng-container>
+
+        
+        <ng-template #spinnerCerrarSesion>
+          <div class="d-flex align-items-center">
+            <div class="spinner-border spinner-border-sm text-danger"
+                 role="status"
+                 style="width: 1.5rem; height: 1.5rem;">
+            </div>
+          </div>
+        </ng-template>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<ng-template #loginTpl>
+  <div class="header-right d-flex justify-content-end gap-2">
+    <button *ngIf="mostrarLoginRegister" type="button" class="btn-azul-ghost" (click)="irA('login')">Iniciar sesión</button>
+    <button *ngIf="mostrarLoginRegister" type="button" class="btn-azul-outline" (click)="irA('register')">Registrarse</button>
+  </div>
+</ng-template>
+
+
+
+<nav class="container mb-4" role="navigation" aria-label="Navegación principal">
+  <div class="d-flex justify-content-center gap-3 flex-wrap order-2 mx-auto">
+    <button *ngIf="userEmail" type="button" class="btn-azul-glass" (click)="irA('mi-perfil')">Mi Perfil</button>
+    <button *ngIf="esAdmin" type="button" class="btn-azul-glass" (click)="irA('usuarios')">Usuarios</button>
+    <button *ngIf="esAdmin" type="button" class="btn-azul-glass" (click)="irA('turnos-admin')">Turnos</button>
+    <button *ngIf="esAdmin || paciente" type="button" class="btn-azul-glass" (click)="irA('solicitar-turno')">Solicitar Turno</button>
+    <button *ngIf="esAdmin" type="button" class="btn-azul-glass" (click)="irA('estadisticas')">Estadísticas</button>
+    <button *ngIf="userEmail && !esAdmin" type="button" class="btn-azul-glass" (click)="irA('mis-turnos')">Mis Turnos</button>
+    <button *ngIf="userEmail && !esAdmin && !paciente" type="button" class="btn-azul-glass" (click)="irA('pacientes')">Pacientes</button>
+  </div>
+</nav>

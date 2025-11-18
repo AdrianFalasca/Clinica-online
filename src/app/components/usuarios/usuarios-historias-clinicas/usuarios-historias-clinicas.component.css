@@ -1,0 +1,46 @@
+.titulo-azul{
+  color:#BBDEFB;
+  font-weight:700;
+  font-size:2.1rem;
+  text-shadow:1px 1px 3px rgba(0,0,0,.6);
+}
+
+.form-select-azul{
+  background-color: rgba(0,0,0,.6);
+  color:#fff;
+  border:1px solid var(--blue-900);
+  border-radius:10px;
+  padding:10px;
+  transition:border-color .18s, box-shadow .18s;
+}
+.form-select-azul:focus{
+  outline:none;
+  border-color: var(--blue-800);
+  box-shadow: 0 0 0 3px rgba(13,71,161,.18);
+}
+
+.btn-azul-outline{
+  background: transparent;
+  color: var(--blue-50);
+  border:1px solid var(--blue-900);
+  font-weight:700;
+  transition: background .18s, color .18s, box-shadow .18s, border-color .18s;
+}
+.btn-azul-outline:hover{
+  background: rgba(13,71,161,.16);
+  color:#fff;
+  border-color: var(--blue-800);
+  box-shadow: 0 6px 16px rgba(13,71,161,.25);
+}
+
+.th-azul{
+  background-color: rgba(13,71,161,.18);
+  color:#BBDEFB;
+  border-color: rgba(255,255,255,.15);
+}
+
+.table tbody tr:hover{
+  background-color: rgba(255,255,255,.06);
+}
+
+.mail-small{ font-size: .72rem; opacity:.9; }

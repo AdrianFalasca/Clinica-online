@@ -1,0 +1,216 @@
+<app-header *ngIf="mostrarHeader"></app-header>
+
+<div class="register-container" [ngClass]="{ 'fondo-normal': !desdeAdmin, 'fondo-transparente': desdeAdmin }">
+  <h2 *ngIf="!tipoSeleccionado">Registro</h2>
+  <h2 *ngIf="tipoSeleccionado">Registro {{ tipoSeleccionado | titlecase }}</h2>
+
+  
+
+  <!--  mostrar mensaje exito -->
+  <p class="mensaje fw-bold text-azul text-center" *ngIf="registroExitoso && mensaje && !cargando">
+    {{ mensaje }}
+  </p>
+
+  <!-- Spinner -->
+  <div *ngIf="cargando" class="text-center my-3">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Registrando...</span>
+    </div>
+  </div>
+
+  <!-- seleccionar tipo /// animacion -->
+  <div *ngIf="!tipoSeleccionado && !cargando && !registroExitoso"
+     class="d-flex justify-content-center align-items-center gap-5 mt-4 flex-wrap">
+
+    <!-- pacciente -->
+    <div class="tipo-usuario-wrapper text-center">
+      <button class="btn-tipo-usuario" (click)="elegirTipo('paciente')" type="button">
+        <img src="/paciente-register.png" alt="Paciente" />
+      </button>
+      <span class="tipo-usuario-label">Paciente</span>
+    </div>
+
+    <!-- especialista -->
+    <div class="tipo-usuario-wrapper text-center">
+      <button class="btn-tipo-usuario" (click)="elegirTipo('especialista')" type="button">
+        <img src="/especialista-register.png" alt="Especialista" />
+      </button>
+      <span class="tipo-usuario-label">Especialista</span>
+    </div>
+
+    <!-- admin -->
+    <div *ngIf="desdeAdmin" class="tipo-usuario-wrapper text-center">
+      <button class="btn-tipo-usuario" (click)="elegirTipo('admin')" type="button">
+        <img src="/admin-register.png" alt="Administrador" />
+      </button>
+      <span class="tipo-usuario-label">Administrador</span>
+    </div>
+  </div>
+
+  <!-- form -->
+  <form *ngIf="tipoSeleccionado && !registroExitoso && !cargando"
+        
+        [formGroup]="form"
+        (ngSubmit)="register()"
+        class="d-flex flex-column gap-3">
+
+    <!-- cambiar usuario -->
+    <div class="text-center mt-2">
+      <button type="button"
+              class="btn btn-secondary"
+              (click)="volverAElegirTipo()">
+        Cambiar perfil
+      </button>
+    </div>
+
+    <!-- nombre -->
+    <div class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-person-fill"></i></span>
+      <input type="text" formControlName="nombre" class="form-control register-input" placeholder="Nombre" />
+    </div>
+    <div *ngIf="form.get('nombre')?.hasError('nombreInvalido') && form.get('nombre')?.touched" class="text-danger small">
+      {{ form.get('nombre')?.getError('nombreInvalido') }}
+    </div>
+
+    <!-- apellido -->
+    <div class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-person-vcard-fill"></i></span>
+      <input type="text" formControlName="apellido" class="form-control register-input" placeholder="Apellido" />
+    </div>
+    <div *ngIf="form.get('apellido')?.hasError('nombreInvalido') && form.get('apellido')?.touched" class="text-danger small">
+      {{ form.get('apellido')?.getError('nombreInvalido') }}
+    </div>
+
+    <!-- edad -->
+    <div class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-cake-fill"></i></span>
+      <input type="number" formControlName="edad" class="form-control register-input" placeholder="Edad" />
+    </div>
+    <div *ngIf="form.get('edad')?.hasError('edadInvalida') && form.get('edad')?.touched" class="text-danger small">
+      {{ form.get('edad')?.getError('edadInvalida') }}
+    </div>
+
+    <!-- DNI -->
+    <div class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-card-text"></i></span>
+      <input type="text" formControlName="dni" class="form-control register-input" placeholder="DNI" />
+    </div>
+    <div *ngIf="form.get('dni')?.hasError('dniInvalido') && form.get('dni')?.touched" class="text-danger small">
+      {{ form.get('dni')?.getError('dniInvalido') }}
+    </div>
+
+    <div *ngIf="tipoSeleccionado === 'paciente'">
+      <label class="text-white mb-1">
+        Seleccioná una o más obras sociales:
+      </label>
+
+      <div class="obra-social-checkbox d-flex align-items-center gap-2"
+          *ngFor="let obra of obrasSocialesDisponibles">
+        <input type="checkbox"
+              [value]="obra"
+              (change)="toggleObraSocial(obra, $event)" />
+        <label class="mb-0">{{ obra }}</label>
+      </div>
+
+      <form #formObra="ngForm"
+            (ngSubmit)="agregarObraSocialManual()"
+            class="input-group mt-2">
+        <input type="text"
+              name="nuevaObraSocial"
+              [(ngModel)]="nuevaObraSocial"
+              placeholder="Agregar otra obra social"
+              class="form-control" />
+        <button type="submit"
+                class="btn btn-outline-light">
+          Agregar
+        </button>
+      </form>
+
+      <!-- Mostrar seleccionadas -->
+      <p class="text-white mt-2" *ngIf="obrasSocialesSeleccionadas.length > 0">
+        Seleccionadas: {{ obrasSocialesSeleccionadas.join(', ') }}
+      </p>
+    </div>
+
+
+
+    <!-- especialidades (solo especialista) -->
+    <div *ngIf="tipoSeleccionado === 'especialista'">
+      <label>Seleccioná una o más especialidades:</label>
+
+      <div class="especialidad-checkbox" *ngFor="let esp of especialidadesDisponibles">
+        <input type="checkbox"
+              [value]="esp"
+              (change)="toggleEspecialidad(esp, $event)" />
+        <label>{{ esp }}</label>
+      </div>
+
+      <!-- nueva especialidad -->
+      <form #formEspecialidad="ngForm" (ngSubmit)="agregarEspecialidadManual()" class="input-group mt-2">
+        <input type="text"
+              name="nuevaEspecialidad"
+              [(ngModel)]="nuevaEspecialidad"
+              placeholder="Agregar nueva especialidad"
+              class="form-control"
+              required />
+        <button type="submit"
+                class="btn btn-outline-light">
+          Agregar
+        </button>
+      </form>
+
+      <!-- mostrar seleccionadas -->
+      <p class="text-white mt-2" *ngIf="especialidadesSeleccionadas.length > 0">
+        Seleccionadas: {{ especialidadesSeleccionadas.join(', ') }}
+      </p>
+    </div>
+
+    <!-- email -->
+    <div class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-envelope-fill"></i></span>
+      <input type="email" formControlName="email" class="form-control register-input" placeholder="Correo"/>
+    </div>
+    <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched" class="text-danger small">
+      Ingresá un correo válido.
+    </div>
+
+    <!-- contraseña -->
+    <div class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-lock-fill"></i></span>
+      <input type="password" formControlName="password" class="form-control register-input" placeholder="Contraseña" />
+    </div>
+    <div *ngIf="form.get('password')?.hasError('minlength') && form.get('password')?.touched" class="text-danger small">
+      La contraseña debe tener al menos 6 caracteres.
+    </div>
+
+    <!-- Imagen 1 -->
+    <div class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-image-fill"></i></span>
+      <input type="file" class="form-control register-input" (change)="seleccionarArchivo($event, 1)" accept=".jpg,.jpeg,.png" />
+    </div>
+
+    <!-- Imagen 2 (solo paciente) -->
+    <div *ngIf="tipoSeleccionado === 'paciente'" class="input-group">
+      <span class="bg-azul text-white"><i class="bi bi-image-fill"></i></span>
+      <input type="file" class="form-control register-input" (change)="seleccionarArchivo($event, 2)" accept=".jpg,.jpeg,.png" />
+    </div>
+
+    <!-- CAPTCHA -->
+    <div class="captcha-centrado" *ngIf="tipoSeleccionado">
+      <re-captcha
+        [siteKey]="siteKey"
+        theme="dark"
+        (resolved)="onCaptchaResolved($event)">
+      </re-captcha>
+    </div>
+
+    <!-- boton -->
+    <button type="submit" class="register-button" [disabled]="form.invalid">
+      Registrarse
+    </button>
+
+    <!--  mostrar mensaje error -->
+  <p class="mensaje text-danger" *ngIf="mensaje && !registroExitoso">{{ mensaje }}</p>
+  
+  </form>
+</div>

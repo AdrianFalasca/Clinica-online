@@ -1,0 +1,41 @@
+
+.usuarios-toggle .btn-azul-segment{
+  background: rgba(13,71,161,.10);          
+  color: #E3F2FD;                            
+  border: 1px solid rgba(255,255,255,.18);
+  font-weight: 700;
+  padding: .55rem 1rem;
+  transition: background .18s, color .18s, box-shadow .18s, border-color .18s;
+}
+.usuarios-toggle .btn-azul-segment:hover{
+  background: rgba(13,71,161,.18);
+  border-color: rgba(255,255,255,.28);
+}
+.usuarios-toggle .btn-azul-segment.active{
+  background: linear-gradient(180deg, rgba(13,71,161,.88), rgba(13,71,161,.72));
+  color: #fff;
+  border-color: rgba(255,255,255,.38);
+  box-shadow: 0 6px 16px rgba(13,71,161,.28);
+}
+
+table.table{ background-color: rgba(255,255,255,.05); color: #fff; }
+table.table thead th{
+  background-color: rgba(13,71,161,.18);
+  color: #BBDEFB;
+  border-color: rgba(255,255,255,.15);
+}
+table.table tbody tr:hover{ background-color: rgba(255,255,255,.08); }
+
+.btn-success, .btn-danger{
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: transform .18s;
+}
+.btn-success:hover, .btn-danger:hover{ transform: scale(1.04); }
+
+button[disabled]{
+  opacity: .55 !important;
+  cursor: not-allowed;
+  filter: grayscale(.5);
+}

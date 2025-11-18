@@ -1,0 +1,29 @@
+
+.foto-perfil{
+  width: 100px; height: 100px; object-fit: cover; border-radius: 50%;
+  border: 3px solid #BBDEFB;           
+  box-shadow: 0 0 10px rgba(0,0,0,.45);
+}
+
+.form-select-azul{
+  border: none;
+  background-color: rgba(255,255,255,0.20);
+  color: #fff;
+  border-radius: 8px;
+  transition: background-color .2s, box-shadow .2s;
+}
+.form-select-azul:focus{
+  background-color: rgba(255,255,255,0.30);
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.95),
+    0 0 0 6px var(--focus-ring);
+}
+.form-select-azul option{
+  background-color: #0f172a; 
+  color: #eaf2ff;
+}
+
+.container{
+  max-width: 800px;
+}

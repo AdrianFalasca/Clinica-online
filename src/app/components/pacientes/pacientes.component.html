@@ -1,0 +1,50 @@
+<app-header></app-header>
+
+<div class="container my-5">
+  <div class="card p-4 shadow-lg pacientes-wrap">
+    <h2 class="mb-3">Pacientes</h2>
+
+    <div *ngIf="cargando" class="text-center my-3">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+
+    <ng-container *ngIf="!cargando">
+
+      <div *ngIf="pacientesAtendidos.length > 0; else sinPacientes" class="contenedor-pacientes mt-3">
+
+        <div class="pacientes-grid">
+          <div *ngFor="let paciente of pacientesAtendidos" class="tipo-usuario-wrapper text-center">
+            <button
+              class="fab-perfil-azul"
+              [ngClass]="{'fab-perfil-activo-azul': pacienteSeleccionado?.mail === paciente.mail}"
+              (click)="seleccionarPaciente(paciente)"
+              type="button"
+              aria-label="Seleccionar paciente">
+              <img [src]="paciente.imagen1 || '/placeholder.jpg'" [alt]="paciente.nombre" />
+            </button>
+
+            <span class="tipo-usuario-label">{{ paciente.nombre }} {{ paciente.apellido }}</span>
+            
+          </div>
+        </div>
+
+        <div *ngIf="pacienteSeleccionado" class="detalles-paciente mt-4">
+          <h3 class="text-azul fw-bold text-center mb-3">
+            {{ pacienteSeleccionado.nombre }} {{ pacienteSeleccionado.apellido }}
+          </h3>
+
+          <app-historia-clinica [pacienteEmailFiltro]="pacienteSeleccionado.mail"></app-historia-clinica>
+        </div>
+      </div>
+
+      <ng-template #sinPacientes>
+        <p class="text-center  mt-3" style="color: white;">
+          No hay pacientes atendidos.
+        </p>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>
+

@@ -1,0 +1,96 @@
+.titulo-azul{
+  color:#BBDEFB; font-weight:700; font-size:2rem;
+  text-shadow:2px 2px 4px rgba(0,0,0,.4);
+}
+.titulo-seccion{
+  color:#BBDEFB; font-weight:700; font-size:1.25rem; margin:0;
+}
+
+.cantidad-chip{
+  color:#BBDEFB; font-weight:700; font-size:1rem;
+  background: rgba(255,255,255,.06);
+  display:inline-block; padding:8px 14px; border-radius:10px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+
+.grafico-container, .tabla-container{
+  background: rgba(255,255,255,.06);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+canvas{
+  background: rgba(255,255,255,.08);
+  border-radius: 10px; padding: 10px;
+}
+
+.input-azul, .select-azul, .form-select.select-azul{
+  background:#0b0b0b; color:#fff; border:1px solid rgba(255,255,255,.18);
+  border-radius:8px; padding:8px 10px; min-width:200px;
+}
+.input-azul:focus, .select-azul:focus{
+  outline:none; border-color: var(--blue-900);
+  box-shadow: 0 0 0 3px rgba(13,71,161,.25);
+}
+.form-select.select-azul option{ background:#000; color:#fff; }
+
+.switch-azul:checked{ background-color: var(--blue-900); border-color: var(--blue-900); }
+.switch-azul:focus{ box-shadow: 0 0 0 .25rem rgba(13,71,161,.25); }
+
+.btn-azul-outline{
+  background: transparent;
+  color:#E3F2FD;
+  border:1px solid rgba(255,255,255,.25);
+  font-weight:700;
+  border-radius:10px;
+  padding:8px 14px;
+  transition: background .18s, color .18s, box-shadow .18s, border-color .18s, transform .18s;
+}
+.btn-azul-outline:hover{
+  background: rgba(13,71,161,.18);
+  border-color: rgba(255,255,255,.35);
+  transform: translateY(-1px);
+}
+.btn-azul-outline.active{
+  background: linear-gradient(180deg, rgba(13,71,161,.88), rgba(13,71,161,.72));
+  color:#fff;
+  border-color: rgba(255,255,255,.45);
+  box-shadow: 0 8px 22px rgba(13,71,161,.32);
+}
+
+.table-dark{ color:#fff; background: transparent; }
+.table-dark td, .table-dark th, .table-dark thead th{
+  border-color: rgba(255,255,255,.18);
+}
+.table-striped tbody tr:nth-of-type(odd){ background-color: rgba(255,255,255,.04); }
+.table-striped tbody tr:nth-of-type(even){ background-color: rgba(255,255,255,.08); }
+.table-dark tbody tr:hover{ background-color: rgba(13,71,161,.20); transition: background-color .25s; }
+
+.th-azul{
+  background-color: rgba(13,71,161,.22);
+  color:#BBDEFB;
+  border-color: rgba(255,255,255,.18);
+  text-transform: uppercase;
+  font-weight:700;
+  text-align:center;
+}
+
+.subtitulo-azul{ color:#BBDEFB; font-weight:700; }
+
+.divider-azul{
+  width:100%; height:12px; background: rgba(13,71,161,.25);
+  border-bottom: 2px solid rgba(255,255,255,.18);
+  border-radius:6px; margin: 20px 0;
+}
+
+.text-azul{ color: var(--blue-900); }
+
+.btn-graficos{
+  background-color: #002d6fd3; 
+  font-size: medium;
+  width: 400px;
+  margin: auto;
+}

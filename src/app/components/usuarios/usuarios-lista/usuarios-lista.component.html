@@ -1,0 +1,105 @@
+<div class="container my-2 text-center">
+  <ng-container *ngIf="cargando; else contenido">
+    <div class="spinner-border text-primary" role="status"></div>
+  </ng-container>
+
+  <ng-template #contenido>
+    <div class="card p-4 shadow-lg">
+      <h2 class="mb-4 titulo-azul">Gestión de Usuarios</h2>
+
+      <div class="btn-group mb-4 usuarios-toggle" role="group" aria-label="Filtro de usuarios">
+        <button class="btn btn-azul-segment" [class.active]="tipoFiltro === 'todos'" (click)="tipoFiltro = 'todos'">
+          Todos
+        </button>
+        <button class="btn btn-azul-segment" [class.active]="tipoFiltro === 'especialista'" (click)="tipoFiltro = 'especialista'">
+          Especialistas
+        </button>
+        <button class="btn btn-azul-segment" [class.active]="tipoFiltro === 'paciente'" (click)="tipoFiltro = 'paciente'">
+          Pacientes
+        </button>
+        <button class="btn btn-azul-segment" [class.active]="tipoFiltro === 'admin'" (click)="tipoFiltro = 'admin'">
+          Administradores
+        </button>
+      </div>
+
+      <!-- Excel -->
+      <div class="mb-4 text-center">
+        <button class="btn btn-azul-glass" (click)="exportarExcel()">
+          📄 Descargar Excel ({{ tipoBotonExcel }})
+        </button>
+      </div>
+
+      <!-- Mensajes -->
+      <div *ngIf="mensaje"
+           class="alert text-center"
+           [ngClass]="{ 'alert-info': tipoMensaje === 'info', 'alert-danger': tipoMensaje === 'danger' }"
+           [innerHTML]="mensaje">
+      </div>
+
+      <!-- Tabla -->
+      <div class="table-responsive">
+        <table class="table table-dark table-bordered table-striped align-middle usuarios-table">
+          <thead>
+            <tr>
+              <th class="th-azul">Imagen</th>
+              <th class="th-azul">Usuario</th>
+              <th class="th-azul">Perfil</th>
+              <th class="th-azul">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let usuario of usuariosFiltrados">
+              <td class="img-nombre-cell">
+                <div class="img-nombre-wrap text-center">
+                  <button class="btn-img-usuario" (click)="descargarTurnosUsuario(usuario)">
+                    <img
+                      [src]="imagenes[usuario.mail]"
+                      [alt]="nombres[usuario.mail] || usuario.mail"
+                      [appPerfilUsuarioBorde]="usuario.tipo" />
+                  </button>
+                  <div class="nombre-img">
+                    {{ nombres[usuario.mail] || usuario.mail }}
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                {{ nombres[usuario.mail] }}
+                <p class="mail-small">({{ usuario.mail }})</p>
+              </td>
+
+              <td>{{ usuario.tipo }}</td>
+
+              <td>
+                <ng-container *ngIf="usuario.tipo === 'especialista'; else sinAccion">
+                  <ng-container *ngIf="actualizandoEstado === usuario.mail; else botones">
+                    <div class="spinner-border text-light spinner-border-sm" role="status">
+                      <span class="visually-hidden">Actualizando...</span>
+                    </div>
+                  </ng-container>
+
+                  <ng-template #botones>
+                    <div class="d-flex justify-content-center gap-2">
+                      <button class="btn btn-success btn-sm"
+                              [disabled]="usuario.aprobado"
+                              (click)="cambiarEstadoEspecialista(usuario.mail, true)">
+                        Habilitar
+                      </button>
+
+                      <button class="btn btn-danger btn-sm"
+                              [disabled]="!usuario.aprobado"
+                              (click)="cambiarEstadoEspecialista(usuario.mail, false)">
+                        Deshabilitar
+                      </button>
+                    </div>
+                  </ng-template>
+                </ng-container>
+                <ng-template #sinAccion>–</ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-template>
+</div>

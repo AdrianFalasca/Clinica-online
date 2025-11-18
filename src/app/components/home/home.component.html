@@ -1,0 +1,89 @@
+<app-header></app-header>
+
+<div class="container my-5 text-center">
+  <div class="card p-4 shadow-lg"> 
+
+    <ng-container *ngIf="cargando; else contenido">
+      <div class="d-flex justify-content-center align-items-center" style="min-height: 140px;">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </ng-container>
+
+    <ng-template #contenido>
+
+      <ng-container *ngIf="userEmail && tipoUsuario; else noLogin">
+
+        <!-- Título + nombre -->
+        <h2 class="mb-2" style="color:#BBDEFB;">
+          Bienvenido a la Clínica
+        </h2>
+
+        <p class="tipo-usuario mb-2 text-uppercase">{{ tipoUsuario }}</p>
+        
+
+        <!-- Fotos de perfil -->
+        <div class="d-flex justify-content-center mb-3" style="min-height: 110px;">
+          <ng-container *ngIf="imagenesCargando; else mostrarImagenes">
+            <div class="spinner-border text-primary" role="status"></div>
+          </ng-container>
+
+          <ng-template #mostrarImagenes>
+            <div class="d-flex justify-content-center gap-3">
+              <img *ngFor="let img of imagenesPerfil"
+                   [src]="img"
+                   class="foto-perfil"
+                   alt="Foto de perfil" />
+            </div>
+            
+          </ng-template>
+
+          
+
+        </div>
+        <p *ngIf="nombreUsuario || apellidoUsuario" class="mb-3 fs-4 fw-semibold">
+          {{ nombreUsuario }} {{ apellidoUsuario }}
+        </p>
+        
+      </ng-container>
+
+      <ng-template #noLogin>
+        <div class="d-flex flex-column align-items-center text-center">
+
+          <h2 class="mb-4" style="color:#BBDEFB;">
+            Bienvenido a la Clínica Online<br> Adrián Falasca
+          </h2>
+
+          <img src="header-img.png"
+               alt="Imagen de bienvenida"
+               style="width: 160px; margin-bottom: 1rem;">
+
+          <p class="lead mb-4">
+            Gestioná tus turnos médicos de forma rápida y segura en la clínica.
+          </p>
+
+          <p class="text-white-50 mb-2">¿Ya tenés cuenta?</p>
+
+          <button
+            type="button"
+            class="btn-azul-outline btn-home mb-3"
+            (click)="irA('login')">
+            Iniciar sesión
+          </button>
+
+          <p class="text-white-50 mb-2">¿Sos nuevo en la clínica?</p>
+
+          <button
+            type="button"
+            class="btn-azul-outline btn-home"
+            (click)="irA('register')">
+            Crear cuenta nueva
+          </button>
+
+        </div>
+      </ng-template>
+
+    </ng-template>
+
+  </div>
+</div>
+

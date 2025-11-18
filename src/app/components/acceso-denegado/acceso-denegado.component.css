@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  background-color: white;        
+  background-image: url('/fondo-acceso-denegado.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}

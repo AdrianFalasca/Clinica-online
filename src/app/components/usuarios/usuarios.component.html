@@ -1,0 +1,43 @@
+<app-header></app-header>
+
+<div class="container my-4 text-center">
+  <div class="card p-3 shadow-lg">
+    <div class="btn-group mb-3 usuarios-toggle" role="group" aria-label="Selector de vista">
+      <button
+        type="button"
+        class="btn btn-azul-segment"
+        [class.active]="vistaActual === 'listado'"
+        (click)="vistaActual = 'listado'">
+        Ver Usuarios
+      </button>
+      <button
+        type="button"
+        class="btn btn-azul-segment"
+        [class.active]="vistaActual === 'crear'"
+        (click)="vistaActual = 'crear'">
+        Crear Usuario
+      </button>
+      <button
+        type="button"
+        class="btn btn-azul-segment"
+        [class.active]="vistaActual === 'historias'"
+        (click)="vistaActual = 'historias'">
+        Ver Historias Clínicas
+      </button>
+    </div>
+
+    <!-- Contenido -->
+    <ng-container *ngIf="vistaActual === 'listado'">
+      <app-usuarios-lista></app-usuarios-lista>
+    </ng-container>
+
+    <ng-container *ngIf="vistaActual === 'crear'">
+      <app-usuarios-crear></app-usuarios-crear>
+    </ng-container>
+
+    <ng-container *ngIf="vistaActual === 'historias'">
+      <app-usuarios-historias-clinicas></app-usuarios-historias-clinicas>
+    </ng-container>
+  </div>
+</div>
+

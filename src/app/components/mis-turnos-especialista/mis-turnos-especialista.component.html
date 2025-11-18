@@ -1,0 +1,123 @@
+<app-header></app-header>
+
+<div class="container my-5 text-center" style="min-width: 1600px;">
+  <!-- spinner -->
+  <ng-container *ngIf="cargando; else contenido">
+    <div class="spinner-border text-primary" role="status"></div>
+  </ng-container>
+
+  <ng-template #contenido>
+    <div class="card p-4 shadow-lg">
+      <h2 class="mb-4">Mis Turnos como Especialista</h2>
+
+      <!-- filtro -->
+      <input
+        type="text"
+        class="form-control mb-3"
+        placeholder="Filtrar por paciente, especialidad o historia clínica..."
+        [(ngModel)]="filtro"
+      />
+
+      <!-- turnos -->
+      <ng-container *ngIf="(turnos | filtrarTurnosEspecialista:filtro) as turnosFiltrados">
+        <div *ngIf="turnosFiltrados.length > 0; else sinTurnos" class="table-responsive">
+          <table class="table table-dark table-striped table-bordered turnos-esp-table">
+            <thead>
+              <tr>
+                <th class="th-azul">Fecha</th>
+                <th class="th-azul">Hora</th>
+                <th class="th-azul">Especialidad</th>
+                <th class="th-azul">Paciente</th>
+                <th class="th-azul">Estado</th>
+                <th class="th-azul">Altura</th>
+                <th class="th-azul">Peso</th>
+                <th class="th-azul">Temp.</th>
+                <th class="th-azul">Presión</th>
+                <th class="th-azul">Otros datos
+                </th>
+                <th class="th-azul">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let turno of turnosFiltrados">
+                <!-- pipes personalizados -->
+                <td>{{ turno.fecha | formatearFecha }}</td>
+                <td>{{ turno.hora }}</td>
+                <td>{{ turno.especialidad }}</td>
+                <td>{{ turno.paciente_email }}</td>
+                <td [appColorEstadosTurno]="turno.estado">{{ turno.estado | uppercase }}</td>
+                <td>{{ turno.historias_clinicas?.[0]?.altura || '—' }}</td>
+                <td>{{ turno.historias_clinicas?.[0]?.peso || '—' }}</td>
+                <td>{{ turno.historias_clinicas?.[0]?.temperatura || '—' }}</td>
+                <td>{{ turno.historias_clinicas?.[0]?.presion || '—' }}</td>
+
+                <td>
+              <ul *ngIf="getDatosDinamicos(turno).length; else sinDatos">
+                <li *ngFor="let dato of getDatosDinamicos(turno)">
+                  <strong>{{ dato[0] }}:</strong> {{ dato[1] }}
+                </li>
+              </ul>
+              <ng-template #sinDatos>—</ng-template>
+            </td>
+
+                <td>
+                  <div class="d-flex flex-wrap justify-content-center gap-1">
+
+                     <!-- cancelar (si aceptado) -->
+                    <button
+                      *ngIf=" turno.estado === 'solicitado'"
+                      class="btn btn-danger btn-sm"
+                      (click)="cancelarTurno(turno)">
+                      Cancelar
+                    </button>
+
+                    <!-- aceptar -->
+                    <button
+                      *ngIf="turno.estado === 'solicitado'"
+                      class="btn btn-success btn-sm"
+                      (click)="aceptarTurno(turno)">
+                      Aceptar
+                    </button>
+
+                    <!-- rechazar -->
+                    <button
+                      *ngIf="turno.estado === 'solicitado'"
+                      class="btn btn-danger btn-sm" style="background-color: red;"
+                      (click)="rechazarTurno(turno)">
+                      Rechazar
+                    </button>
+
+                   
+
+                    <!-- finalizar -->
+                    <button
+                      *ngIf="turno.estado === 'aceptado'"
+                      class="btn btn-success btn-sm" style="background-color: rgba(0, 0, 255, 0.547);"
+                      (click)="finalizarTurno(turno)">
+                      Finalizar
+                    </button>
+
+                    <!-- ver reseña -->
+                    <button
+                      *ngIf="turno.estado === 'realizado' && (turno.resena_especialista || turno.diagnostico)"
+                      class="btn btn-secondary btn-sm"
+                      (click)="verResena(turno)">
+                      Ver Reseña
+                    </button>
+
+                    
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-container>
+
+      <!-- sin turnos -->
+      <ng-template #sinTurnos>
+        <p class="lead mt-4">No tenés turnos asignados como especialista.</p>
+      </ng-template>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,74 @@
+
+<div class="container my-5 text-center">
+  <div class="card p-4 shadow-lg">
+    <h2 class="mb-3">Historia Clínica</h2>
+
+    <div *ngIf="cargando" class="text-center my-4">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <!-- Sin historias -->
+    <div *ngIf="!cargando && historias.length === 0" class="text-white-50">
+      No hay historias clínicas registradas.
+    </div>
+
+    <!-- Tabla de historias -->
+    <div *ngIf="!cargando && historias.length > 0" class="table-responsive mt-3">
+      <table class="table table-dark table-bordered historia-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+
+            <th *ngIf="tipoUsuario === 'paciente' || tipoUsuario === 'admin'">Especialista</th>
+
+            <th *ngIf="tipoUsuario === 'especialista' || tipoUsuario === 'admin'">Paciente</th>
+
+            <th>Altura</th>
+            <th>Peso</th>
+            <th>Temperatura</th>
+            <th>Presión</th>
+            <th>Datos adicionales</th>
+
+            <th *ngIf="pacienteEmailFiltro">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let h of historias">
+            <td>{{ h.fecha | date:'dd/MM/yyyy' }}</td>
+
+            <td *ngIf="tipoUsuario === 'paciente' || tipoUsuario === 'admin'">
+              {{ h.especialistaNombre }}
+              <p class="mail-small">({{ h.especialistaMail }})</p>
+            </td>
+
+            <td *ngIf="tipoUsuario === 'especialista' || tipoUsuario === 'admin'">
+              {{ h.pacienteNombre }}
+              <p class="mail-small">({{ h.pacienteMail }})</p>
+            </td>
+
+            <td>{{ h.altura }} cm</td>
+            <td>{{ h.peso }} kg</td>
+            <td>{{ h.temperatura }} °C</td>
+            <td>{{ h.presion }}</td>
+
+            <td>
+              <div *ngIf="h.datos_dinamicos && objectKeys(h.datos_dinamicos).length > 0; else sinDatos">
+                <div *ngFor="let clave of objectKeys(h.datos_dinamicos)">
+                  <strong>{{ clave }}:</strong> {{ h.datos_dinamicos[clave] }}
+                </div>
+              </div>
+              <ng-template #sinDatos>—</ng-template>
+            </td>
+
+            <!-- Botón Ver Reseña y Diagnóstico -->
+            <td *ngIf="pacienteEmailFiltro">
+              <button class="btn-azul-outline btn-sm" (click)="verResenaYDiagnostico(h.turno_id)">
+                Ver Reseña y Diagnóstico
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

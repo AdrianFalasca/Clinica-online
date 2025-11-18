@@ -1,0 +1,38 @@
+
+.historia-table thead th{
+  background-color: rgba(255,255,255,0.08);
+  color: #BBDEFB;                  
+  border-color: rgba(255,255,255,.15);
+}
+
+.historia-table tbody tr:hover{
+  background-color: rgba(255,255,255,0.06);
+}
+
+.btn-success,
+.btn-danger{
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: transform .2s;
+}
+.btn-success:hover,
+.btn-danger:hover{ transform: scale(1.03); }
+
+button[disabled]{
+  opacity: .55 !important;
+  cursor: not-allowed;
+  filter: grayscale(.5);
+}
+
+.btn-group .btn.active{
+  background-color: var(--blue-900);
+  color: #fff;
+  border-color: var(--blue-900);
+}
+
+.mail-small{
+  font-size: .72rem;
+  opacity: .85;
+  margin: 0;
+}
