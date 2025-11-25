@@ -26,8 +26,7 @@ El sistema permite:
 Pantalla inicial con acceso directo a Login y Registro.
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/HOME.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/HOME.png" alt="home" width="900"/>
 </p>
 ---
 
@@ -37,8 +36,7 @@ Formulario de alta para Pacientes, Especialistas y Administradores (cuando se in
 Incluye Validaciones personalizadas, Selección y creación de especialidades, carga de imágenes, Captcha y Obras sociales dinámicas
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/REGISTRO.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/REGISTRO.png" alt="registro" width="900"/>
 </p>
 ---
 
@@ -48,8 +46,7 @@ Pantalla de ingreso con Verificación de usuario, Acceso según rol, Botones de 
 Restricción: solo especialistas habilitados y usuarios con mail confirmado
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/LOGIN.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/LOGIN.png" alt="Login" width="900"/>
 </p>
 ---
 
