@@ -15,18 +15,46 @@ export class TurnosService {
   constructor() {}
 
 
-  async obtenerTurnosDelPaciente(email: string) {
-    const { data, error } = await supabase
-      .from('turnos')
-      .select(`
-        *,
-        historias_clinicas (*)
-      `)
-      .eq('paciente_email', email);
+async obtenerTurnosDelPaciente(email: string) {
+  const { data: turnos, error } = await supabase
+    .from('turnos')
+    .select(`
+      *,
+      historias_clinicas (*)
+    `)
+    .eq('paciente_email', email);
 
-    if (error) throw error;
-    return data;
+  if (error || !turnos) {
+    console.error('Error al obtener turnos del paciente:', error?.message);
+    return [];
   }
+
+  const especialistasEmails = Array.from(
+    new Set(turnos.map(t => t.especialista_email).filter((e: string) => !!e))
+  );
+
+  let mapaEspecialistas: { [mail: string]: any } = {};
+  if (especialistasEmails.length > 0) {
+    const { data: especialistas, error: errorEsp } = await supabase
+      .from('especialistas')
+      .select('nombre, apellido, mail')
+      .in('mail', especialistasEmails);
+
+    if (errorEsp) {
+      console.error('Error al obtener especialistas:', errorEsp.message);
+    } else if (especialistas) {
+      mapaEspecialistas = especialistas.reduce((acc: any, e: any) => {
+        acc[e.mail] = e;
+        return acc;
+      }, {});
+    }
+  }
+
+  return turnos.map(t => ({
+    ...t,
+    especialistas: mapaEspecialistas[t.especialista_email] || null
+  }));
+}
 
 
 
@@ -63,21 +91,50 @@ export class TurnosService {
     if (error) throw error;
   }
 
-  // Especialista
 
 
-  async obtenerTurnosDelEspecialista(email: string) {
-    const { data, error } = await supabase
-      .from('turnos')
-      .select(`
-        *,
-        historias_clinicas (*)
-      `)
-      .eq('especialista_email', email);
+async obtenerTurnosDelEspecialista(email: string) {
+  const { data: turnos, error } = await supabase
+    .from('turnos')
+    .select(`
+      *,
+      historias_clinicas (*)
+    `)
+    .eq('especialista_email', email);
 
-    if (error) throw error;
-    return data;
+  if (error || !turnos) {
+    console.error('Error al obtener turnos del especialista:', error?.message);
+    return [];
   }
+
+  const pacientesEmails = Array.from(
+    new Set(turnos.map(t => t.paciente_email).filter((e: string) => !!e))
+  );
+
+  let mapaPacientes: { [mail: string]: any } = {};
+  if (pacientesEmails.length > 0) {
+    const { data: pacientes, error: errorPac } = await supabase
+      .from('pacientes')
+      .select('nombre, apellido, mail')
+      .in('mail', pacientesEmails);
+
+    if (errorPac) {
+      console.error('Error al obtener pacientes:', errorPac.message);
+    } else if (pacientes) {
+      mapaPacientes = pacientes.reduce((acc: any, p: any) => {
+        acc[p.mail] = p;
+        return acc;
+      }, {});
+    }
+  }
+
+  return turnos.map(t => ({
+    ...t,
+    pacientes: mapaPacientes[t.paciente_email] || null
+  }));
+}
+
+
 
 
   async actualizarEstadoTurno(id: number, estado: string) {
@@ -143,18 +200,74 @@ export class TurnosService {
     this.turnosSignal.set(nuevosTurnos);
   }
 
-  async obtenerTodosLosTurnos(): Promise<any[]> {
-    const { data, error } = await supabase
-      .from('turnos')
-      .select('*');
+async obtenerTodosLosTurnos(): Promise<any[]> {
+  // 1) Traer todos los turnos
+  const { data: turnos, error } = await supabase
+    .from('turnos')
+    .select('*');
 
-    if (error) {
-      console.error('Error al obtener todos los turnos:', error.message);
-      return [];
-    }
-
-    return data || [];
+  if (error || !turnos) {
+    console.error('Error al obtener todos los turnos:', error?.message);
+    return [];
   }
+
+  // 2) Sacar emails únicos de pacientes y especialistas
+  const pacientesEmails = Array.from(
+    new Set(turnos.map(t => t.paciente_email).filter((e: string) => !!e))
+  );
+  const especialistasEmails = Array.from(
+    new Set(turnos.map(t => t.especialista_email).filter((e: string) => !!e))
+  );
+
+  // 3) Traer pacientes por mail
+  let mapaPacientes: { [mail: string]: any } = {};
+  if (pacientesEmails.length > 0) {
+    const { data: pacientes, error: errorPac } = await supabase
+      .from('pacientes')
+      .select('id, nombre, apellido, mail')
+      .in('mail', pacientesEmails);
+
+    if (errorPac) {
+      console.error('Error al obtener pacientes:', errorPac.message);
+    } else if (pacientes) {
+      mapaPacientes = pacientes.reduce((acc: any, p: any) => {
+        acc[p.mail] = p;
+        return acc;
+      }, {});
+    }
+  }
+
+  // 4) Traer especialistas por mail
+  let mapaEspecialistas: { [mail: string]: any } = {};
+  if (especialistasEmails.length > 0) {
+    const { data: especialistas, error: errorEsp } = await supabase
+      .from('especialistas')
+      .select('id, nombre, apellido, mail')
+      .in('mail', especialistasEmails);
+
+    if (errorEsp) {
+      console.error('Error al obtener especialistas:', errorEsp.message);
+    } else if (especialistas) {
+      mapaEspecialistas = especialistas.reduce((acc: any, e: any) => {
+        acc[e.mail] = e;
+        return acc;
+      }, {});
+    }
+  }
+
+  // 5) Devolver turnos con paciente + especialista pegados
+  return turnos.map(t => ({
+    ...t,
+    pacientes: mapaPacientes[t.paciente_email] || null,
+    especialistas: mapaEspecialistas[t.especialista_email] || null
+  }));
+}
+
+
+
+
+
+
 
   async obtenerEspecialidadesDisponibles(): Promise<string[]> {
     const { data, error } = await supabase
@@ -199,19 +312,20 @@ export class TurnosService {
     return data || [];
   }
 
-  async obtenerPacientes(): Promise<string[]> {
-    const { data, error } = await supabase
-      .from('users_data')
-      .select('mail')
-      .eq('tipo', 'paciente');
+async obtenerPacientes(): Promise<{ nombre: string, apellido: string, email: string }[]> {
+  const { data, error } = await supabase
+    .from('pacientes')
+    .select('nombre, apellido, mail');
 
-    if (error) {
-      console.error('Error al obtener pacientes:', error.message);
-      return [];
-    }
+  if (error || !data) return [];
 
-    return data.map(p => p.mail);
-  }
+  return data.map((p: any) => ({
+    nombre: p.nombre,
+    apellido: p.apellido,
+    email: p.mail
+  }));
+}
+
 
   async solicitarTurno(turno: any) {
     const { error } = await supabase.from('turnos').insert([turno]);

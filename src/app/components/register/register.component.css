@@ -78,7 +78,7 @@
 
 .tipo-usuario-wrapper{ display:flex; flex-direction:column; align-items:center; gap:12px; }
 .btn-tipo-usuario{
-  width:150px; height:200px; border-radius:10px;
+  width:160px; height:160px; border-radius:50%;
   border:3px solid var(--blue-900);
   overflow:hidden; padding:0; background:transparent;
   transition: transform .22s, box-shadow .22s, border-color .22s;

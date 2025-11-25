@@ -11,16 +11,13 @@ export const canMatchPacienteOAdmin: CanMatchFn = async (
 
   const email = await auth.obtenerUsuarioActual();
   if (!email) {
-    console.log('No logueado. redirigiendo...');
     return router.createUrlTree(['/acceso-denegado']);
   }
 
   const tipo = await auth.obtenerTipoUsuario(email);
   if (tipo === 'paciente' || tipo === 'admin') {
-    console.log('Acceso permitido para:', tipo);
     return true;
   }
 
-  console.log('Acceso DENEGADO. Usuario tipo:', tipo);
   return router.createUrlTree(['/acceso-denegado']);
 };

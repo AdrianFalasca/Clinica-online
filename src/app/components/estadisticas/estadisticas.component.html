@@ -79,8 +79,8 @@
       </button>
     </div>
 
-    <div *ngIf="chartTypeTurnosEspecialidad === 'pie'; else barrasEsp"
-         class="w-100" style="max-width: 50%; margin: auto;">
+    <div *ngIf="chartTypeTurnosEspecialidad === 'bar'; else barrasEsp"
+         class="w-100" style="max-width: 80%; margin: auto;">
       <canvas #graficoTurnosEspecialidad
               baseChart
               [data]="chartTurnosEspecialidad"
@@ -143,7 +143,7 @@
           [type]="chartTypeTurnosPorDia"
           [options]="chartOptions"
           [ngStyle]="chartTypeTurnosPorDia === 'pie'
-            ? {'max-width': '50%', 'margin': '0 auto', 'display': 'block'}
+            ? {'margin': '0 auto', 'display': 'block'}
             : {}">
   </canvas>
 </div>

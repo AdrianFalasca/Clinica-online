@@ -33,22 +33,22 @@
       No hay historias clínicas que coincidan con el filtro.
     </div>
 
-    <div *ngIf="!cargando && historiasFiltradas().length > 0" class="table-responsive">
-      <table class="table table-dark table-bordered">
+    <div *ngIf="!cargando && historiasFiltradas().length > 0" class="table-responsive" >
+      <table class="table table-dark table-bordered" >
         <thead>
           <tr>
-            <th class="text-violet">Fecha</th>
-            <th class="text-violet">Paciente</th>
-            <th class="text-violet">Especialista</th>
-            <th class="text-violet">Altura</th>
-            <th class="text-violet">Peso</th>
-            <th class="text-violet">Temperatura</th>
-            <th class="text-violet">Presión</th>
-            <th class="text-violet">Datos adicionales</th>
+            <th class="th-azul">Fecha</th>
+            <th class="th-azul">Paciente</th>
+            <th class="th-azul">Especialista</th>
+            <th class="th-azul">Altura</th>
+            <th class="th-azul">Peso</th>
+            <th class="th-azul">Temperatura</th>
+            <th class="th-azul">Presión</th>
+            <th class="th-azul">Datos adicionales</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let h of historiasFiltradas()">
+          <tr *ngFor="let h of historiasFiltradas()" appHoverFila>
             <td>{{ h.fecha | date:'dd/MM/yyyy' }}</td>
             <td>
               {{ nombres[h.paciente_email] || 'Cargando...' }}

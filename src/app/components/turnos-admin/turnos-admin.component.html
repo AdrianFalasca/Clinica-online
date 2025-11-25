@@ -1,6 +1,6 @@
 <app-header></app-header>
 
-<div class="container my-5 text-center" style="max-width: fit-content;">
+<div class="container my-5 text-center" style="min-width: 800px;">
   <!-- Spinner -->
   <ng-container *ngIf="cargando; else contenido">
     <div class="spinner-border text-primary" role="status"></div>
@@ -14,13 +14,13 @@
       <input
         type="text"
         class="form-control mb-3"
-        placeholder="Filtrar por especialidad o especialista..."
+        placeholder="Filtrar por especialidad, especialista o paciente..."
         [(ngModel)]="filtro"
       />
 
       <!-- turnos -->
       <div *ngIf="turnos.length > 0; else sinTurnos" class="table-responsive">
-        <table class="table table-dark table-striped table-bordered turnos-admin-table">
+        <table class="table table-dark table-bordered turnos-admin-table">
           <thead>
             <tr>
               <th class="th-azul">Fecha</th>
@@ -35,13 +35,24 @@
           </thead>
           <tbody>
             <!-- PIPE -->
-            <tr *ngFor="let turno of turnos | filtrarTurnosAdmin:filtro">
-              <td>{{ turno.fecha }}</td>
+            <tr *ngFor="let turno of turnos | filtrarTurnosAdmin:filtro" appHoverFila>
+              <td>{{ turno.fecha | formatearFecha }}</td>
               <td>{{ turno.hora }}</td>
               <td>{{ turno.especialidad }}</td>
-              <td>{{ turno.especialista_email }}</td>
-              <td>{{ turno.paciente_email }}</td>
+              <td>
+                {{ turno.especialistas?.apellido }}, {{ turno.especialistas?.nombre }}
+                <br>
+                <small>{{ turno.especialistas?.mail }}</small>
+              </td>
+
+              <td>
+                {{ turno.pacientes?.apellido }}, {{ turno.pacientes?.nombre }}
+                <br>
+                <small>{{ turno.pacientes?.mail }}</small>
+              </td>
+
               <td [appColorEstadosTurno]="turno.estado">{{ turno.estado.toUpperCase() }}</td>
+
               <td>{{ turno.comentario_cancelacion || '-' }}</td>
               <td>
                 <button

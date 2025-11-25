@@ -1,68 +1,90 @@
 <app-header></app-header>
 
 <div class="container my-5 text-center" style="max-width:700px; min-height: 272px;">
+  <!-- SPINNER GENERAL -->
   <ng-container *ngIf="cargando; else contenido">
     <div class="spinner-border text-primary" role="status"></div>
   </ng-container>
 
   <ng-template #contenido>
     <div class="card p-4 shadow-lg" style="align-items: center;">
-      
-      <div *ngIf="tipoUsuario === 'admin'" class="mb-4">
-        <h2 class="mb-2 text-azul fw-bold">Seleccioná un paciente</h2>
-        <select class="form-select form-select-azul text-center" [(ngModel)]="pacienteSeleccionado">
-          <option *ngFor="let p of pacientes" [value]="p">{{ p }}</option>
-        </select>
-      </div>
 
-      <h2 class="mb-4">Seleccioná un especialista</h2>
+<!-- SELECCIÓN DE PACIENTE (SOLO ADMIN) -->
+<div *ngIf="tipoUsuario === 'admin'" class="mb-3 w-100 text-center">
+  <h3>
+    Seleccioná un paciente
+  </h3>
+
+  <select
+    class="form-select select-paciente-clinica mx-auto"
+    [(ngModel)]="pacienteSeleccionado"
+  >
+    <option [ngValue]="null" disabled selected>Elegí...</option>
+
+    <option *ngFor="let p of pacientes" [ngValue]="p.email">
+      {{ p.apellido }}, {{ p.nombre }} — {{ p.email }}
+    </option>
+  </select>
+</div>
+
+
+
+      <!-- PASO 1: ESPECIALIDADES -->
+      <h2 class="mb-4">Seleccioná una especialidad</h2>
 
       <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-        <div
-          *ngFor="let esp of especialistas"
-          class="text-center profesional-wrapper"
-          [ngClass]="{ 'profesional-activo': esp.email === especialistaSeleccionado }"
-          (click)="seleccionarProfesional(esp.email)">
-
-          <button type="button" class="btn profesional-btn">
-            <img
-              [src]="esp.imagen1 || '/imgs_perfiles/default.jpg'"
-              alt="{{ esp.nombre }} {{ esp.apellido }}"
-              class="img-profesional"
-            />
-          </button>
-        </div>
+        <button
+          *ngFor="let esp of especialidades"
+          type="button"
+          class="btn especialidad-btn"
+          [ngClass]="{ 'especialidad-activa': esp === seleccionada }"
+          (click)="seleccionarEspecialidad(esp)">
+          <img
+            [src]="getImagenEspecialidad(esp)"
+            [alt]="esp"
+            class="img-especialidad"
+          />
+        </button>
       </div>
 
-      <hr *ngIf="especialistaSeleccionado">
+      <!-- PASO 2: PROFESIONALES PARA LA ESPECIALIDAD SELECCIONADA -->
+      <ng-container *ngIf="seleccionada">
+        <hr>
 
-      <div *ngIf="especialistaSeleccionado">
-        <h3 class="mb-3 ">
-          Seleccioná una especialidad de {{ getNombreCompletoEspecialista() }}
+        <h3 class="mb-3">
+          Seleccioná un especialista en {{seleccionada}}
         </h3>
 
         <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-          <div *ngFor="let esp of especialidades" class="text-center">
-            <div class="nombre-especialidad">{{ esp }}</div>
-
+          <div
+            *ngFor="let esp of especialistasFiltrados"
+            class="text-center profesional-wrapper"
+            [ngClass]="{ 'profesional-activo': esp.email === especialistaSeleccionado }">
+            
             <button
               type="button"
-              class="btn especialidad-btn"
-              [ngClass]="{ 'especialidad-activa': esp === seleccionada }"
-              (click)="seleccionarEspecialidad(esp)">
+              class="btn profesional-btn"
+              (click)="seleccionarEspecialista(esp.email)">
+              <!-- Botón redondo con imagen de perfil -->
               <img
-                [src]="getImagenEspecialidad(esp)"
-                [alt]="esp"
-                class="img-especialidad"
+                [src]="esp.imagen1 || '/imgs_perfiles/default.jpg'"
+                alt="{{ esp.nombre }} {{ esp.apellido }}"
+                class="img-profesional"
               />
             </button>
+
+            <!-- Nombre debajo del botón -->
+            <span class="text-white small mt-1 text-center d-block">
+              {{ esp.nombre }} {{ esp.apellido }}
+            </span>
           </div>
         </div>
-      </div>
+      </ng-container>
 
+      <!-- PASO 3: DÍAS DISPONIBLES PARA EL PROFESIONAL -->
       <hr *ngIf="especialistaSeleccionado && fechasDisponibles?.length">
 
-      <div *ngIf="especialistaSeleccionado">
+      <div *ngIf="especialistaSeleccionado" class="w-100">
         <ng-container *ngIf="cargandoFechas; else fechasContenido">
           <div class="spinner-border text-primary" role="status"></div>
         </ng-container>
@@ -70,24 +92,26 @@
         <ng-template #fechasContenido>
           <div *ngIf="fechasDisponibles.length > 0">
             <h4 class="mb-3">Seleccioná una fecha</h4>
+
             <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
               <button
                 type="button"
                 *ngFor="let f of fechasDisponibles"
-                class="btn btn-azul-outline btn-cuadrado"
+                class="btn btn-fecha-rect"
                 [ngClass]="{ 'activo': f.fecha === diaSeleccionado }"
                 (click)="seleccionarFecha(f)">
-                {{ f.fecha }}
+                <!-- Formato dd/MM -->
+                {{ f.fecha | date:'dd/MM' }}
               </button>
             </div>
           </div>
         </ng-template>
       </div>
 
+      <!-- PASO 4: HORARIOS DISPONIBLES -->
       <hr *ngIf="diaSeleccionado">
 
-      <!-- HORARIOS -->
-      <div *ngIf="diaSeleccionado">
+      <div *ngIf="diaSeleccionado" class="w-100">
         <ng-container *ngIf="cargandoHorarios; else horariosContenido">
           <div class="spinner-border text-primary" role="status"></div>
         </ng-container>
@@ -95,19 +119,22 @@
         <ng-template #horariosContenido>
           <div *ngIf="horariosDisponibles.length > 0">
             <h5 class="mb-3">
-              Seleccioná horarios disponibles para {{ diaSeleccionado | date:'yyyy/MM/dd' | titlecase }}
+              Seleccioná un horario para
+              {{ diaSeleccionado | date:'dd/MM' }}
             </h5>
 
             <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
               <button
                 type="button"
-                class="btn btn-azul-outline btn-cuadrado"
+                class="btn btn-horario-rect"
                 *ngFor="let h of horariosDisponibles"
+                [disabled]="!h.disponible"
                 [ngClass]="{
                   'activo': h.hora === horarioSeleccionado,
                   'no-disponible': !h.disponible
                 }"
                 (click)="seleccionarHorario(h.hora)">
+                <!-- Pipe para mostrar 12:15am / 3:30pm -->
                 {{ h.hora | horaFormato }}
               </button>
             </div>
@@ -115,7 +142,7 @@
         </ng-template>
       </div>
 
-      <!-- Confirmar -->
+      <!-- CONFIRMAR TURNO -->
       <div *ngIf="horarioSeleccionado" class="mt-4">
         <button
           type="button"
@@ -125,6 +152,7 @@
           {{ enviando ? 'Solicitando...' : 'Confirmar Turno' }}
         </button>
       </div>
+
     </div>
   </ng-template>
 </div>

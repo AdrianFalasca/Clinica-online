@@ -6,12 +6,14 @@ import { NgFor, NgIf } from '@angular/common';
 import { FiltrarTurnosAdminPipe } from '../../pipes/filtrar-turnos-admim.pipe';
 import { ColorEstadosTurnoDirective } from '../../directivas/color-estados-turno.directive';
 import Swal from 'sweetalert2';
+import { HoverFilaDirective } from '../../directivas/hover-fila.directive';
+import { FormatearFechaPipe } from '../../pipes/formatear-fecha.pipe';
 
 @Component({
   selector: 'app-turnos-administrador',
   templateUrl: './turnos-admin.component.html',
   styleUrls: ['./turnos-admin.component.css'],
-  imports: [HeaderComponent, FormsModule, NgIf, NgFor, FiltrarTurnosAdminPipe, ColorEstadosTurnoDirective]
+  imports: [HeaderComponent, FormsModule, NgIf, NgFor, FormatearFechaPipe,FiltrarTurnosAdminPipe, ColorEstadosTurnoDirective, HoverFilaDirective]
 })
 export class TurnosAdministradorComponent implements OnInit {
   turnos: any[] = [];
@@ -29,9 +31,8 @@ export class TurnosAdministradorComponent implements OnInit {
     this.cargando = true;
     try {
       this.turnos = await this.turnosService.obtenerTodosLosTurnos();
-      console.log('Turnos cargados:', this.turnos);
     } catch (err) {
-      console.error('Error al cargar turnos:', err);
+      console.error(err);
     }
     this.cargando = false;
   }

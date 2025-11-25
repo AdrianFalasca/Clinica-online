@@ -36,3 +36,9 @@ button[disabled]{
   opacity: .85;
   margin: 0;
 }
+
+.th-azul{
+  background-color: rgba(13, 71, 161, .18); 
+  color: #BBDEFB;                          
+  border-color: rgba(255,255,255,.15);
+}

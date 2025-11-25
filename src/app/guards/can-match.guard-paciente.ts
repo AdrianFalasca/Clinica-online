@@ -9,7 +9,6 @@ export const canMatchGuardSoloPaciente: CanMatchFn = async () => {
   const email = await auth.obtenerUsuarioActual();
 
   if (!email) {
-    console.log('No logueado. chau');
     router.navigate(['/acceso-denegado']);
     return false;
   }
@@ -17,11 +16,9 @@ export const canMatchGuardSoloPaciente: CanMatchFn = async () => {
   const tipo = await auth.obtenerTipoUsuario(email);
 
   if (tipo === 'paciente') {
-    console.log('Es paciente, puede pasar');
     return true;
   }
 
-  console.log('No es paciente, es usuario de tipo:', tipo);
   router.navigate(['/acceso-denegado']);
   return false;
 };

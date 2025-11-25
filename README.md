@@ -87,3 +87,10 @@ Sección exclusiva del administrador para ver graficos de barra, línea y torta 
 Sección exclusiva del especialista que permite ver las historias clínicas de los pacientes que fueron atendido al menos una vez. Y también su reseña y diagnóstico
 
 ![Pacientes](/public/capturasApp/PACIENTES.png)
+
+
+## 👤 Usuarios
+
+Sección exclusiva del administrador que permite gestionar a los usuarios, habilitando especialistas, crea usuarios de tipo administrador, especialista y pacientes, habilita/deshabilita captcha, y puede ver las historias clínicas según paciente o especialista. 
+
+![Usuarios](/public/capturasApp/USUARIOS.png)

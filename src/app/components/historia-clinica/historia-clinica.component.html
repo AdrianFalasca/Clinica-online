@@ -14,38 +14,38 @@
 
     <!-- Tabla de historias -->
     <div *ngIf="!cargando && historias.length > 0" class="table-responsive mt-3">
-      <table class="table table-dark table-bordered historia-table">
+      <table class="table table-dark table-bordered historia-table" >
         <thead>
           <tr>
             <th>Fecha</th>
 
             <th *ngIf="tipoUsuario === 'paciente' || tipoUsuario === 'admin'">Especialista</th>
-
+<!--
             <th *ngIf="tipoUsuario === 'especialista' || tipoUsuario === 'admin'">Paciente</th>
+-->
+            <th class="th-azul">Altura</th>
+            <th class="th-azul">Peso</th>
+            <th class="th-azul">Temperatura</th>
+            <th class="th-azul">Presión</th>
+            <th class="th-azul">Datos adicionales</th>
 
-            <th>Altura</th>
-            <th>Peso</th>
-            <th>Temperatura</th>
-            <th>Presión</th>
-            <th>Datos adicionales</th>
-
-            <th *ngIf="pacienteEmailFiltro">Acciones</th>
+            <th class="th-azul" *ngIf="pacienteEmailFiltro">Acciones</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let h of historias">
+          <tr *ngFor="let h of historias" appHoverFila>
             <td>{{ h.fecha | date:'dd/MM/yyyy' }}</td>
 
             <td *ngIf="tipoUsuario === 'paciente' || tipoUsuario === 'admin'">
               {{ h.especialistaNombre }}
               <p class="mail-small">({{ h.especialistaMail }})</p>
             </td>
-
+<!--
             <td *ngIf="tipoUsuario === 'especialista' || tipoUsuario === 'admin'">
               {{ h.pacienteNombre }}
               <p class="mail-small">({{ h.pacienteMail }})</p>
             </td>
-
+-->
             <td>{{ h.altura }} cm</td>
             <td>{{ h.peso }} kg</td>
             <td>{{ h.temperatura }} °C</td>

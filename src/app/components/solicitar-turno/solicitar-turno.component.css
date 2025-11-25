@@ -1,3 +1,4 @@
+/* SELECT PACIENTE (ADMIN) */
 .form-select-azul{
   border: 1px solid rgba(187,222,251,.85);
   background-color: rgba(0,0,0,0.45);  
@@ -15,62 +16,204 @@
     0 0 0 3px rgba(255,255,255,.25),
     0 0 0 6px var(--focus-ring);
 }
+
 .form-select-azul option{
   background-color: #0b1a33;
   color: #E3F2FD;
 }
 
-h2, h3, h4,h5 { color:#BBDEFB; }
+/* TÍTULOS */
+h2, h3, h4, h5 { 
+  color:#BBDEFB; 
+}
 
-.profesional-wrapper{ cursor: pointer; transition: transform .2s; display:flex; flex-direction:column; align-items:center; }
-.profesional-wrapper:hover{ transform: scale(1.05); }
+/* ===========================
+   PROFESIONALES (REDONDOS)
+   =========================== */
+
+.profesional-wrapper{ 
+  cursor: pointer; 
+  transition: transform .2s; 
+  display:flex; 
+  flex-direction:column; 
+  align-items:center; 
+}
+
+.profesional-wrapper:hover{ 
+  transform: scale(1.05); 
+}
 
 .profesional-btn{
-  width: 90px; height: 90px; border-radius: 8px; padding: 0;
-  border: 3px solid var(--blue-900); background: transparent; overflow: hidden;
+  width: 90px; 
+  height: 90px; 
+  border-radius: 50%;           /* 👉 ahora redondo */
+  padding: 0;
+  border: 3px solid var(--blue-900); 
+  background: transparent; 
+  overflow: hidden;
   transition: border-color .2s, box-shadow .2s;
-  
 }
-.profesional-btn:hover{ border-color: var(--blue-800); }
+
+.profesional-btn:hover{ 
+  border-color: var(--blue-800); 
+}
+
 .profesional-activo .profesional-btn{
   border-color: #BBDEFB !important;
   box-shadow: 0 0 10px rgba(187, 222, 251, 0.55);
 }
-.img-profesional{ width: 100%; height: 100%; object-fit: cover; }
+
+.img-profesional{ 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  border-radius: 50%;           /* recorte circular */
+}
+
+/* ===========================
+   ESPECIALIDADES (REDONDOS)
+   =========================== */
 
 .especialidad-btn{
-  width: 90px; height: 110px; border-radius: 8px; padding: 0;
-  border: 3px solid var(--blue-900); background: transparent; overflow: hidden;
+  width: 90px; 
+  height: 90px; 
+  border-radius: 50%;           /* 👉 ahora redondo */
+  padding: 0;
+  border: 3px solid var(--blue-900); 
+  background: transparent; 
+  overflow: hidden;
   transition: border-color .2s, box-shadow .2s, transform .2s;
 }
-.especialidad-btn:hover{ border-color: var(--blue-800); transform: scale(1.05); }
+
+.especialidad-btn:hover{ 
+  border-color: var(--blue-800); 
+  transform: scale(1.05); 
+}
+
 .especialidad-activa{
   border-color: #BBDEFB !important;
   box-shadow: 0 0 10px rgba(187, 222, 251, 0.55);
 }
-.img-especialidad{ width: 100%; height: 100%; object-fit: cover; }
 
+.img-especialidad{ 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  border-radius: 50%;           /* recorte circular */
+}
+
+/* (opcional, por si en algún lado mostrás el nombre de la especialidad) */
 .nombre-especialidad{
-  color: #BBDEFB; font-weight: 600; font-size: .95rem;
-  margin-bottom: 6px; text-align: center;
+  color: #BBDEFB; 
+  font-weight: 600; 
+  font-size: .95rem;
+  margin-bottom: 6px; 
+  text-align: center;
 }
 
-.btn-cuadrado{
-  width: 90px; height: 90px; padding: 0;
-  border-radius: 12px; display:inline-flex; align-items:center; justify-content:center;
-  text-align:center; white-space:normal; line-height:1.1;
-  color: #ccc;
+/* ===========================
+   FECHAS Y HORARIOS
+   (RECTANGULARES)
+   =========================== */
+
+/* Botones de FECHA */
+.btn-fecha-rect{
+  min-width: 80px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--blue-900);
+  background: transparent;
+  color: var(--blue-50);
+  font-weight: 700;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .2px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition: background .18s, transform .18s, color .18s, border-color .18s, box-shadow .18s;
 }
-.btn-azul-outline.activo{
+
+.btn-fecha-rect:hover{
+  background: rgba(227, 242, 253, .40);
+  border-color: var(--blue-800);
+  color: var(--blue-800);
+  transform: translateY(-1px);
+}
+
+.btn-fecha-rect.activo{
   background: rgba(227,242,253,.85) !important;
   border-color: var(--blue-800) !important;
   color: var(--blue-800) !important;
   box-shadow: 0 0 0 3px rgba(13,71,161,.10);
 }
 
-.no-disponible{
+/* Botones de HORARIO */
+.btn-horario-rect{
+  min-width: 80px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--blue-900);
+  background: transparent;
+  color: var(--blue-50);
+  font-weight: 700;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .2px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition: background .18s, transform .18s, color .18s, border-color .18s, box-shadow .18s;
+}
+
+.btn-horario-rect:hover{
+  background: rgba(227, 242, 253, .40);
+  border-color: var(--blue-800);
+  color: var(--blue-800);
+  transform: translateY(-1px);
+}
+
+.btn-horario-rect.activo{
+  background: rgba(227,242,253,.85) !important;
+  border-color: var(--blue-800) !important;
+  color: var(--blue-800) !important;
+  box-shadow: 0 0 0 3px rgba(13,71,161,.10);
+}
+
+/* Estados no disponible (se usa en horarios) */
+.no-disponible,
+.btn-horario-rect:disabled{
   background-color: #ddd !important;
   color: #999 !important;
   border-color: #ccc !important;
   cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.select-paciente-clinica {
+  max-width: 400px;
+  background-color: rgba(255,255,255,0.9);
+  border: 2px solid #0d47a1;
+  color: #0d47a1;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: 0.2s ease-in-out;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+}
+
+.select-paciente-clinica:hover {
+  border-color: #1565c0;
+}
+
+.select-paciente-clinica:focus {
+  border-color: #1e88e5;
+  box-shadow: 0 0 0 0.25rem rgba(30,136,229,0.3);
+}
+
+.select-paciente-clinica option {
+  font-weight: 500;
+  color: #0a2d6b;
 }

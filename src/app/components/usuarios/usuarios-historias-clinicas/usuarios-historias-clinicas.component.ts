@@ -4,13 +4,14 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environments/environment';
 import { FormsModule } from '@angular/forms';
 import { UsuariosService } from '../../../services/usuarios.service';
+import { HoverFilaDirective } from '../../../directivas/hover-fila.directive';
 
 const supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
 
 @Component({
   selector: 'app-usuarios-historias-clinicas',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HoverFilaDirective],
   templateUrl: './usuarios-historias-clinicas.component.html',
   styleUrls: ['./usuarios-historias-clinicas.component.css']
 })

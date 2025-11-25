@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TurnosService } from '../../services/turnos.service';
 import { HeaderComponent } from "../header/header.component";
-import { DatePipe, NgClass, NgFor, NgIf, TitleCasePipe,  } from '@angular/common';
+import { DatePipe, NgClass, NgFor, NgIf} from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { FormsModule } from '@angular/forms';
 import { environment } from '../../../environments/environment';
@@ -16,7 +16,7 @@ const supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
   templateUrl: './solicitar-turno.component.html',
   styleUrls: ['./solicitar-turno.component.css'],
   standalone: true,
-  imports: [HeaderComponent, NgFor, NgIf, TitleCasePipe, NgClass, DatePipe, FormsModule, HoraFormatoPipe]
+  imports: [HeaderComponent, NgFor, NgIf, NgClass, DatePipe, FormsModule, HoraFormatoPipe]
 })
 export class SolicitarTurnoComponent implements OnInit {
 
@@ -29,14 +29,19 @@ export class SolicitarTurnoComponent implements OnInit {
   seleccionada: string | null = null;
   especialistaSeleccionado: string | null = null;
 
+  especialistasFiltrados: { nombre: string, apellido: string, email: string, imagen1: string }[] = [];
+
+  pacientes: { nombre: string, apellido: string, email: string }[] = [];
+pacienteSeleccionado: string | null = null;
+
+
   horariosDisponibles: { hora: string, disponible: boolean }[] = [];
   diaSeleccionado: string | null = null;
   horarioSeleccionado: string | null = null;
 
   fechasDisponibles: { fecha: string, dia: string, desde: string, hasta: string }[] = [];
 
-  pacientes: string[] = [];
-  pacienteSeleccionado: string | null = null;
+
 
   userEmail: string | null = null;
   tipoUsuario: string | null = null;
@@ -65,6 +70,7 @@ export class SolicitarTurnoComponent implements OnInit {
     }
 
      await this.cargarProfesionales();
+     await this.cargarEspecialidades();
     this.cargando = false;
   }
 
@@ -91,37 +97,31 @@ export class SolicitarTurnoComponent implements OnInit {
   }
 
 
-async seleccionarProfesional(email: string) {
-  this.especialistaSeleccionado = email;
-
-  this.seleccionada = null;
-  this.disponibilidad = [];
-  this.fechasDisponibles = [];
-  this.horariosDisponibles = [];
-  this.horarioSeleccionado = null;
-  this.diaSeleccionado = null;
-
-
-  this.cargandoEspecialistas = true;
-  this.especialidades = await this.obtenerEspecialidadesPorEspecialista(email);
-  this.cargandoEspecialistas = false;
-}
 
 async seleccionarEspecialidad(esp: string) {
   this.seleccionada = esp;
 
-  this.cargandoFechas = true;
-
-  const original = await this.turnosService.obtenerDisponibilidadPorEspecialista(this.especialistaSeleccionado!);
-
-  this.disponibilidad = original;
-
-  this.fechasDisponibles = this.obtenerFechasProximas(original);
-
+  this.especialistaSeleccionado = null;
   this.diaSeleccionado = null;
+  this.horarioSeleccionado = null;
+  this.fechasDisponibles = [];
   this.horariosDisponibles = [];
-  this.cargandoFechas = false;
+
+  const { data, error } = await supabase
+    .from('especialistas_especialidades')
+    .select('especialista_email')
+    .eq('especialidad', esp);
+
+  if (error || !data) {
+    console.error(error);
+    this.especialistasFiltrados = [];
+    return;
+  }
+
+  const emails = data.map((d: any) => d.especialista_email);
+  this.especialistasFiltrados = this.especialistas.filter(e => emails.includes(e.email));
 }
+
 
 private async obtenerEspecialidadesPorEspecialista(email: string): Promise<string[]> {
   const { data, error } = await supabase
@@ -136,21 +136,23 @@ private async obtenerEspecialidadesPorEspecialista(email: string): Promise<strin
 
 
  
-  async seleccionarEspecialista(email: string) {
-    this.especialistaSeleccionado = email;
-    this.cargandoFechas = true;
+async seleccionarEspecialista(email: string) {
+  this.especialistaSeleccionado = email;
 
-    const original = await this.turnosService.obtenerDisponibilidadPorEspecialista(email);
+  this.diaSeleccionado = null;
+  this.horarioSeleccionado = null;
+  this.horariosDisponibles = [];
+  this.fechasDisponibles = [];
 
-    this.disponibilidad = original;
-    console.log(this.disponibilidad);
+  this.cargandoFechas = true;
 
-    this.fechasDisponibles = this.obtenerFechasProximas(original);
-    console.log('Fechas disponibles!..', this.fechasDisponibles);
-    this.diaSeleccionado = null;
-    this.horariosDisponibles = [];
-    this.cargandoFechas = false;
-  }
+  const original = await this.turnosService.obtenerDisponibilidadPorEspecialista(email);
+  this.disponibilidad = original;
+  this.fechasDisponibles = this.obtenerFechasProximas(original);
+
+  this.cargandoFechas = false;
+}
+
 
   seleccionarDia(dia: string) {
     this.diaSeleccionado = dia;

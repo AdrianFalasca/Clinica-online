@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { FormatearFechaPipe } from '../../pipes/formatear-fecha.pipe';
 import { FiltrarTurnosEspecialistaPipe } from '../../pipes/filtrar-turnos-especialista';
 import { ColorEstadosTurnoDirective } from '../../directivas/color-estados-turno.directive';
-
+import { HoverFilaDirective } from '../../directivas/hover-fila.directive';
 
 
 @Component({
@@ -16,7 +16,7 @@ import { ColorEstadosTurnoDirective } from '../../directivas/color-estados-turno
   standalone: true,
   templateUrl: './mis-turnos-especialista.component.html',
   styleUrls: ['./mis-turnos-especialista.component.css'],
-  imports: [HeaderComponent, NgFor, NgIf, FormsModule, FormatearFechaPipe, FiltrarTurnosEspecialistaPipe, UpperCasePipe, ColorEstadosTurnoDirective]
+  imports: [HeaderComponent, NgFor, NgIf, FormsModule, FormatearFechaPipe, FiltrarTurnosEspecialistaPipe, UpperCasePipe, ColorEstadosTurnoDirective, HoverFilaDirective]
 })
 export class MisTurnosEspecialistaComponent implements OnInit {
   turnos: any[] = [];
@@ -28,11 +28,21 @@ export class MisTurnosEspecialistaComponent implements OnInit {
   constructor(private turnosService: TurnosService, private authService: AuthService) {}
 
   async ngOnInit() {
+  this.cargando = true;
+  
+  try {
     this.userEmail = await this.authService.obtenerUsuarioActual();
+
     if (this.userEmail) {
       await this.cargarTurnos();
     }
+  } catch (error) {
+    console.error( error);
+  } finally {
+    this.cargando = false; 
   }
+}
+
 
 
   async aceptarTurno(turno: any) {

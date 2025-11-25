@@ -4,6 +4,7 @@ import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { environment } from '../../../environments/environment';
 import { createClient } from '@supabase/supabase-js';
 import Swal from 'sweetalert2';
+import { HoverFilaDirective } from "../../directivas/hover-fila.directive";
 
 
 const supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
@@ -11,7 +12,7 @@ const supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
 @Component({
   selector: 'app-historia-clinica',
   standalone: true,
-  imports: [CommonModule, NgFor, NgIf],
+  imports: [CommonModule, NgFor, NgIf, HoverFilaDirective],
   templateUrl: './historia-clinica.component.html',
   styleUrl: './historia-clinica.component.css'
 })

@@ -11,13 +11,29 @@ export class FiltrarTurnosEspecialistaPipe implements PipeTransform {
     const texto = filtro.toLowerCase();
 
     return turnos.filter(turno => {
-       // puede que no haya
+        
       const historia = turno.historias_clinicas?.[0];
 
-      // filtros base
+      const paciente = turno.pacientes;
+      const pacienteNombre = paciente?.nombre?.toLowerCase() || '';
+      const pacienteApellido = paciente?.apellido?.toLowerCase() || '';
+      const pacienteMail = paciente?.mail?.toLowerCase() || '';
+
+      const especialista = turno.especialistas;
+      const especialistaNombre = especialista?.nombre?.toLowerCase() || '';
+      const especialistaApellido = especialista?.apellido?.toLowerCase() || '';
+      const especialistaMail = especialista?.mail?.toLowerCase() || '';
+
       const matchBase =
         turno.especialidad?.toLowerCase().includes(texto) ||
-        turno.paciente_email?.toLowerCase().includes(texto);
+        turno.paciente_email?.toLowerCase().includes(texto) || 
+        pacienteNombre.includes(texto) ||
+        pacienteApellido.includes(texto) ||
+        pacienteMail.includes(texto) ||
+        especialistaNombre.includes(texto) ||
+        especialistaApellido.includes(texto) ||
+        especialistaMail.includes(texto);
+
 
       // historia clinica fija
       const matchHistoriaFija = historia && (

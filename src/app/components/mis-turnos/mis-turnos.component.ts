@@ -11,12 +11,13 @@ import { FormatearFechaPipe } from '../../pipes/formatear-fecha.pipe';
 
 import { HoverFilaDirective } from '../../directivas/hover-fila.directive';
 import { ColorEstadosTurnoDirective } from '../../directivas/color-estados-turno.directive';
+import { FiltrarTurnosEspecialistaPipe } from '../../pipes/filtrar-turnos-especialista';
 
 
 @Component({
   selector: 'app-mis-turnos',
   standalone: true,
-  imports: [HeaderComponent, NgIf, NgFor, FormsModule, UpperCasePipe, FormatearFechaPipe, HoverFilaDirective, ColorEstadosTurnoDirective],
+  imports: [HeaderComponent, NgIf, NgFor, FormsModule, UpperCasePipe, FormatearFechaPipe, HoverFilaDirective, ColorEstadosTurnoDirective, FiltrarTurnosEspecialistaPipe ],
   templateUrl: './mis-turnos.component.html',
   styleUrls: ['./mis-turnos.component.css']
 })
@@ -39,32 +40,7 @@ export class MisTurnosComponent implements OnInit {
     await this.cargarTurnos();
   }
 
-  aplicarFiltro() {
-    const texto = this.filtro.toLowerCase();
 
-    this.turnosFiltrados = this.turnos.filter(turno => {
-      const historia = turno.historias_clinicas?.[0];
-
-      const matchBase =
-        turno.especialidad?.toLowerCase().includes(texto) ||
-        turno.especialista_email?.toLowerCase().includes(texto);
-
-      const matchHistoriaFija = historia && (
-        historia.altura?.toString().toLowerCase().includes(texto) ||
-        historia.peso?.toString().toLowerCase().includes(texto) ||
-        historia.temperatura?.toString().toLowerCase().includes(texto) ||
-        historia.presion?.toLowerCase().includes(texto)
-      );
-
-      const matchDinamico = historia?.datos_dinamicos && Object.entries(historia.datos_dinamicos)
-        .some(([clave, valor]) =>
-          clave.toLowerCase().includes(texto) ||
-          String(valor).toLowerCase().includes(texto)
-        );
-
-      return matchBase || matchHistoriaFija || matchDinamico;
-    });
-  }
 
   getDatosDinamicos(turno: any) {
   const historia = turno.historias_clinicas?.[0];
