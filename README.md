@@ -58,8 +58,7 @@ Sección para Pacientes y Administradores que les permite seleccionar especialid
 
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/SOLICITARTURNOS.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/SOLICITARTURNOS.png" alt="solicitar turnos" width="900"/>
 </p>
 
 ---
@@ -72,8 +71,7 @@ Como especialista pueden Ver turnos asignados y Aceptarlos, rechazarlos, cancela
 Como paciente ver turnos propios, cancelarlos, completar encuesta y ver reseña y calificar atención
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/TURNOS.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/TURNOS.png" alt="turnos" width="900"/>
 </p>
 
 ---
@@ -84,8 +82,7 @@ Sección para visualizar la información personal.
 En el caso de los especialistas, pueden configurar sus horarios de atención con validaciones según los días hábiles de la clínica.
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/PERFIL.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/PERFIL.png" alt="perfil" width="900"/>
 </p>
 
 ## 📊 Estadísticas
@@ -93,8 +90,7 @@ En el caso de los especialistas, pueden configurar sus horarios de atención con
 Sección exclusiva del administrador para ver graficos de barra, línea y torta de turnos por especialidad, turnos por día y turnos por especialista. Y ver grilla de ingresos al sistema por día.
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/ESTADISTICAS.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/ESTADISTICAS.png" alt="estadisticas" width="900"/>
 </p>
 
 ## 🧑‍⚕️ Pacientes
@@ -102,8 +98,7 @@ Sección exclusiva del administrador para ver graficos de barra, línea y torta 
 Sección exclusiva del especialista que permite ver las historias clínicas de los pacientes que fueron atendido al menos una vez. Y también su reseña y diagnóstico
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/PACIENTES.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/PACIENTES.png" alt="pacientes" width="900"/>
 </p>
 
 ## 👤 Usuarios
@@ -111,6 +106,5 @@ Sección exclusiva del especialista que permite ver las historias clínicas de l
 Sección exclusiva del administrador que permite gestionar a los usuarios, habilitando especialistas, crea usuarios de tipo administrador, especialista y pacientes, habilita/deshabilita captcha, y puede ver las historias clínicas según paciente o especialista. 
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/USUARIOS.png
-  " alt="Login" width="900"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/USUARIOS.png" alt="usuarios" width="900"/>
 </p>
