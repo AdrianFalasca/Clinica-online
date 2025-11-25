@@ -25,8 +25,10 @@ El sistema permite:
 
 Pantalla inicial con acceso directo a Login y Registro.
 
-![Home](/public/capturasApp/HOME.png)
-
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/HOME.png
+  " alt="Login" width="900"/>
+</p>
 ---
 
 ## 📝 Registro
@@ -34,8 +36,10 @@ Pantalla inicial con acceso directo a Login y Registro.
 Formulario de alta para Pacientes, Especialistas y Administradores (cuando se ingresa desde el panel admin).
 Incluye Validaciones personalizadas, Selección y creación de especialidades, carga de imágenes, Captcha y Obras sociales dinámicas
 
-![Registro](/public/capturasApp/REGISTRO.png)
-
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/REGISTRO.png
+  " alt="Login" width="900"/>
+</p>
 ---
 
 ## 🔐 Login
@@ -43,8 +47,10 @@ Incluye Validaciones personalizadas, Selección y creación de especialidades, c
 Pantalla de ingreso con Verificación de usuario, Acceso según rol, Botones de ingreso rápido
 Restricción: solo especialistas habilitados y usuarios con mail confirmado
 
-![Login](/public/capturasApp/LOGIN.png)
-
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/LOGIN.png
+  " alt="Login" width="900"/>
+</p>
 ---
 
 
@@ -54,7 +60,10 @@ Restricción: solo especialistas habilitados y usuarios con mail confirmado
 Sección para Pacientes y Administradores que les permite seleccionar especialidad, especialista y día y horario disponible.
 
 
-![Solicitar Turnos](/public/capturasApp/SOLICITARTURNOS.png)
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/SOLICITARTURNOS.png
+  " alt="Login" width="900"/>
+</p>
 
 ---
 
@@ -65,7 +74,10 @@ Como especialista pueden Ver turnos asignados y Aceptarlos, rechazarlos, cancela
 
 Como paciente ver turnos propios, cancelarlos, completar encuesta y ver reseña y calificar atención
 
-![Mis Turnos](/public/capturasApp/TURNOS.png) 
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/TURNOS.png
+  " alt="Login" width="900"/>
+</p>
 
 ---
 
@@ -74,23 +86,34 @@ Como paciente ver turnos propios, cancelarlos, completar encuesta y ver reseña 
 Sección para visualizar la información personal.
 En el caso de los especialistas, pueden configurar sus horarios de atención con validaciones según los días hábiles de la clínica.
 
-![Mi Perfil](/public/capturasApp/PERFIL.png)
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/PERFIL.png
+  " alt="Login" width="900"/>
+</p>
 
 ## 📊 Estadísticas
 
 Sección exclusiva del administrador para ver graficos de barra, línea y torta de turnos por especialidad, turnos por día y turnos por especialista. Y ver grilla de ingresos al sistema por día.
 
-![Estadísticas](/public/capturasApp/ESTADISTICAS.png)
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/ESTADISTICAS.png
+  " alt="Login" width="900"/>
+</p>
 
 ## 🧑‍⚕️ Pacientes
 
 Sección exclusiva del especialista que permite ver las historias clínicas de los pacientes que fueron atendido al menos una vez. Y también su reseña y diagnóstico
 
-![Pacientes](/public/capturasApp/PACIENTES.png)
-
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/PACIENTES.png
+  " alt="Login" width="900"/>
+</p>
 
 ## 👤 Usuarios
 
 Sección exclusiva del administrador que permite gestionar a los usuarios, habilitando especialistas, crea usuarios de tipo administrador, especialista y pacientes, habilita/deshabilita captcha, y puede ver las historias clínicas según paciente o especialista. 
 
-![Usuarios](/public/capturasApp/USUARIOS.png)
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/USUARIOS.png
+  " alt="Login" width="900"/>
+</p>
