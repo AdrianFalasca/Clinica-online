@@ -43,7 +43,9 @@ Incluye Validaciones personalizadas, Selección y creación de especialidades, c
 Pantalla de ingreso con Verificación de usuario, Acceso según rol, Botones de ingreso rápido
 Restricción: solo especialistas habilitados y usuarios con mail confirmado
 
-![Login](/public/capturasApp/LOGIN.png)
+<p align="center">
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/LOGIN.png" alt="Login" width="450"/>
+</p>
 
 ---
 
