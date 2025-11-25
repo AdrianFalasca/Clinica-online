@@ -44,7 +44,7 @@ Pantalla de ingreso con Verificación de usuario, Acceso según rol, Botones de 
 Restricción: solo especialistas habilitados y usuarios con mail confirmado
 
 <p align="center">
-  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/LOGIN.png" alt="Login" width="450"/>
+  <img src="https://ymzedpvsbweedvgvuyfq.supabase.co/storage/v1/object/public/App%20capturas/LOGIN.png" alt="Login" width="600"/>
 </p>
 
 ---
