@@ -1,5 +1,9 @@
 {
   "projects": {
-    "default": "myapp-45598"
-  }
+    "default": "myapp-45598",
+    "clinica-online": "ejemplorutas-f6e16",
+    "clinica": "clinica-online-1"
+  },
+  "targets": {},
+  "etags": {}
 }
