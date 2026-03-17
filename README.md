@@ -108,3 +108,19 @@ Sección exclusiva del administrador que permite gestionar a los usuarios, habil
 <p align="center">
   <img src="https://tkysoqurqqmsqmlyhhux.supabase.co/storage/v1/object/sign/App%20capturas/USUARIOS.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV84ZjQzNDM1Zi1iMmM3LTQ4YzItYjA0ZC1hZTFmYWVkZGMwNDUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBcHAgY2FwdHVyYXMvVVNVQVJJT1MucG5nIiwiaWF0IjoxNzczNzU0NTAyLCJleHAiOjE4MDUyOTA1MDJ9.NG7YIhRlwpW7GxjPbqcKsnVkXYnK6umGJT0-z6fU-pQ" alt="usuarios" width="900"/>
 </p>
+
+
+
+## Configuración de entornos
+
+Este proyecto requiere archivos de entorno que no se suben al repositorio.
+
+Crear en `src/environments/` los archivos:
+
+- `environment.ts`
+- `environment.prod.ts`
+
+Podés usar como base:
+
+- `environment.example.ts`
+- `environment.prod.example.ts`
